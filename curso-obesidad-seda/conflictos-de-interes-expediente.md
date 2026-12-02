@@ -901,3 +901,16 @@ de la decisión por su vínculo con Omisalud.
 y si el simposio es pregrabado. Correo ENVIADO el 28/11 en el hilo del 18/10, cc Dra. Ruilova (sin programa adjunto; condiciones ya cerradas con SEDA):
 fechas nuevas, ubicación en anexos, pregrabado de hasta 30 min, grabación en la sala Zoom del curso,
 datos que se piden (ponente, CV, título, fecha). Fecha sugerida: antes del 17/12. Sin montos.
+
+**Respuesta de SEDA (Dra. Ruilova, 01/12/2026):**
+- **Cuándo:** SEDA paga cuando ingresen los aportes de los laboratorios. Liz emite facturas a los
+  laboratorios desde el 03/12 y esos pagos llegarían en **enero de 2027**. Si **Elea** paga en
+  diciembre, SEDA puede adelantar el pago.
+- **Documento:** factura de Omisalud a nombre de la Sociedad (RUC 0190382907001).
+  ⚠️ En el correo Liz escribe «Sociedad de Endocrinología del Austro»; el nombre que usamos en todo
+  el expediente es «Sociedad de Endocrinología y Diabetes del Austro». Confirmar la razón social
+  exacta del RUC antes de facturar.
+- **A quién:** a la contadora, Abg. Paz Castanier. Datos de SEDA para la factura: dirección Daniel
+  Córdova, correo sedadiabetesaustro@gmail.com. (Teléfonos en el correo de Liz del 01/12.)
+- Consecuencia: la primera cuota de Miguel (USD 300) se paga en enero, o antes si Elea paga en
+  diciembre.
