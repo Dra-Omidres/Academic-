@@ -1,11 +1,11 @@
-# Agonistas del receptor de GLP-1 en el tratamiento de la obesidad
+# Agonistas del receptor de GLP-1: simples, duales y triples
 
 ## Documento fuente · Curso virtual SEDA · Módulo 3, Clase 2
 
 **Autora:** Dra. Omidres Pérez de Carvelli — Especialista en Medicina Interna, Endocrinología y Metabolismo
 **Uso previsto:** documento fuente para generar material visual (diapositivas e infografías) en NotebookLM
 **Formato de cita:** cada afirmación lleva entre corchetes el número de referencia del archivo M3C2_02_Referencias_NotebookLM.md
-**Fecha de compilación:** 7 de diciembre de 2026 · Versión 1
+**Fecha de compilación:** 7 de diciembre de 2026 · Versión 2 (añade la familia simple, dual y triple, lixisenatida y exenatida)
 **Duración de la clase:** 30 minutos grabados
 
 -----
@@ -18,7 +18,7 @@ Lo marcado **(FT)** proviene de la ficha técnica, no de un artículo: verificar
 
 **Usar solo denominaciones genéricas (liraglutida, semaglutida). No usar marcas comerciales:** un auspiciante del curso comercializa un agonista de GLP-1.
 
-**Alcance:** NO incluir tirzepatida (M3 · C3), uso en diabetes (M4 · C3), beneficio cardiovascular y renal en detalle (M6 · C3) ni manejo nutricional (M5 · C3).
+**Alcance:** tirzepatida y retatrutida solo como panorama (mecanismo y una cifra); su evidencia detallada es de M3 · C3. NO incluir uso en diabetes (M4 · C3), beneficio cardiovascular y renal en detalle (M6 · C3) ni manejo nutricional (M5 · C3).
 
 -----
 
@@ -29,7 +29,29 @@ Lo marcado **(FT)** proviene de la ficha técnica, no de un artículo: verificar
 - Actúan en el hipotálamo y el tronco encefálico: más saciedad, menos apetito. Retrasan el vaciamiento gástrico. Estimulan la insulina dependiente de glucosa e inhiben el glucagón. [1]
 - **Mensaje:** el peso baja porque el paciente come menos, no por pérdida de calorías por el intestino.
 
-# SECCIÓN 2 · MOLÉCULAS Y DOSIS
+
+# SECCIÓN 1b · LA FAMILIA: SIMPLE, DUAL Y TRIPLE
+
+| Molécula | Receptores | Frecuencia | Indicación principal (FT) |
+| :-- | :-- | :-- | :-- |
+| Exenatida | GLP-1 | 2 veces al día · semanal | Diabetes tipo 2 · retirada en varios mercados |
+| Lixisenatida | GLP-1 (acción corta) | Diaria | Diabetes tipo 2 (también con insulina glargina) |
+| Liraglutida | GLP-1 | Diaria | Diabetes tipo 2 · obesidad (3,0 mg) |
+| Semaglutida | GLP-1 | Semanal · oral diaria | Diabetes tipo 2 · obesidad (2,4 mg) |
+| Tirzepatida | GIP + GLP-1 | Semanal | Diabetes tipo 2 · obesidad [17] |
+| Retatrutida | GIP + GLP-1 + glucagón | Semanal | En investigación (fase 3) [19] |
+
+**Exenatida:** la Comisión Europea retiró el 01/01/2026, a pedido del fabricante, la autorización de la formulación de dos veces al día; la formulación semanal se ha discontinuado en varios mercados. Fuentes no indexadas (EMA; NHS Escocia, 2025). **PENDIENTE:** situación en Ecuador (ARCSA).
+
+**Lixisenatida** — GetGoal-Mono [20], 12 semanas, 361 personas con diabetes tipo 2: HbA1c −0,54 % y −0,66 % frente a placebo; marcado efecto posprandial; descenso de peso ≈ 2 kg en todos los grupos, **incluido placebo**; náuseas 23 % frente a 4,1 %. ELIXA [21]: neutra en eventos cardiovasculares (HR 1,02; IC 95 % 0,89–1,17). **No es un fármaco para tratar la obesidad.**
+
+**Panorama de eficacia en peso (ensayos distintos, no comparables entre sí):**
+- Semaglutida 2,4 mg, STEP 1: −14,9 % a 68 semanas [3]
+- Tirzepatida 15 mg, SURMOUNT-1: −20,9 % a 72 semanas (−3,1 % placebo) [17]
+- Retatrutida 12 mg, TRIUMPH-1: −25,0 % a 80 semanas (−3,9 % placebo) [19]
+- Comparación directa, SURMOUNT-5 (abierto, 72 semanas): tirzepatida −20,2 % frente a semaglutida −13,7 % [18]
+
+# SECCIÓN 2 · MOLÉCULAS Y DOSIS PARA OBESIDAD
 
 | Molécula | Dosis de mantenimiento | Vía y frecuencia |
 | :-- | :-- | :-- |
