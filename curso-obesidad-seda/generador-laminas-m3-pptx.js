@@ -272,6 +272,36 @@ function paciente(p,n,titulo,bloques,notas){
   pie(s,n); s.addNotes(notas);
 }
 
+
+// ---------------- gráficos y cuadros comparativos (07/12/2026) ----------------
+function barras(p,n,titulo,sub,cats,serieA,serieB,nomA,nomB,unidad,fuente,notas,o){
+  o=o||{};
+  const s=p.addSlide(); encabezado(s,titulo,sub);
+  const data=[{name:nomA,labels:cats,values:serieA}];
+  if(serieB) data.push({name:nomB,labels:cats,values:serieB});
+  s.addChart("bar",data,{x:0.6,y:1.35,w:o.w||8.8,h:o.h||3.35,barDir:o.dir||"col",barGrouping:"clustered",
+    chartColors:serieB?[TEAL,"B9C4C6"]:[TEAL],showLegend:!!serieB,legendPos:"t",legendFontSize:10,legendFontFace:F,
+    showValue:true,dataLabelFontSize:10,dataLabelFontFace:F,dataLabelColor:INK,dataLabelFormatCode:o.fmt||'0.0',
+    catAxisLabelFontSize:10,catAxisLabelFontFace:F,catAxisLabelColor:INK,valAxisHidden:true,valGridLine:{style:"none"},
+    valAxisMinVal:o.min,valAxisMaxVal:o.max,barGapWidthPct:60});
+  if(o.extra) caja(s,o.extra[0],o.extra[1],o.extra[2],o.extra[3],o.extra[4],{fs:11,fondo:WARM,color:INK});
+  pie(s,n,fuente); s.addNotes(notas); return s;
+}
+function mapaCalor(p,n,titulo,sub,cols,filas,fuente,notas,leyenda){
+  const s=p.addSlide(); encabezado(s,titulo,sub);
+  const C={"++":["2E8B57",W],"+":["A8D5BA",INK],"=":["E3E7E8",INK],"!":["F3C77B",INK],"?":[W,GREY]};
+  const cab=[{text:"",options:{fill:{color:W}}},...cols.map(c=>({text:c,options:{bold:true,color:W,fill:{color:TEAL},fontSize:10,align:"center"}}))];
+  const cuerpo=filas.map(([nom,...cel])=>[{text:nom,options:{bold:true,color:TEAL2,fill:{color:PALE},fontSize:10.5}},
+    ...cel.map(([k,t])=>({text:t,options:{fill:{color:C[k][0]},color:C[k][1],fontSize:8.5,align:"center",bold:k==="++"}}))]);
+  s.addTable([cab,...cuerpo],{x:0.6,y:1.35,w:8.8,colW:[1.6,...cols.map(()=>7.2/cols.length)],fontFace:F,
+    border:{type:"solid",pt:1,color:W},valign:"middle",margin:[2,3,2,3],autoPage:false});
+  const L=leyenda||[["++","Beneficio con cifra en un ensayo"],["+","Mejoría significativa (sin cifra en el resumen) o por mecanismo"],["=","Neutro"],["!","Precaución"],["?","Sin datos en lo revisado"]];
+  L.forEach(([k,t],i)=>{const x=0.6+i*1.78;
+    s.addShape("rect",{x,y:4.6,w:0.22,h:0.18,fill:{color:C[k][0]},line:{color:MINT,width:0.5}});
+    s.addText(t,{x:x+0.27,y:4.55,w:1.5,h:0.3,fontFace:F,fontSize:7.5,color:GREY,isTextBox:true,margin:0,fit:"shrink"});});
+  pie(s,n,fuente); s.addNotes(notas); return s;
+}
+
 // =====================================================================
 // M3 · C1 · FARMACOTERAPIA PARA OBESIDAD
 // =====================================================================
@@ -287,6 +317,8 @@ const R1=[
  "Hollander P, Gupta AK, Plodkowski R, et al. Effects of naltrexone sustained-release/bupropion sustained-release combination therapy on body weight and glycemic parameters in overweight and obese patients with type 2 diabetes. Diabetes Care. 2013;36(12):4022-9. doi:10.2337/dc13-0234",
  "Nissen SE, Wolski KE, Prcela L, et al. Effect of naltrexone-bupropion on major adverse cardiovascular events in overweight and obese patients with cardiovascular risk factors: a randomized clinical trial. JAMA. 2016;315(10):990-1004. doi:10.1001/jama.2016.1558",
  "Khera R, Murad MH, Chandar AK, et al. Association of pharmacological treatments for obesity with weight loss and adverse events: a systematic review and meta-analysis. JAMA. 2016;315(22):2424-34. doi:10.1001/jama.2016.7602",
+ "Garvey WT, Ryan DH, Henry R, et al. Prevention of type 2 diabetes in subjects with prediabetes and metabolic syndrome treated with phentermine and topiramate extended release. Diabetes Care. 2014;37(4):912-21. doi:10.2337/dc13-1518",
+ "Wadden TA, Foreyt JP, Foster GD, et al. Weight loss with naltrexone SR/bupropion SR combination therapy as an adjunct to behavior modification: the COR-BMOD trial. Obesity (Silver Spring). 2011;19(1):110-20. doi:10.1038/oby.2010.147",
 ];
 
 function deckC1(){
@@ -407,6 +439,24 @@ function deckC1(){
   pie(s,++n,"Fuente: Khera 2016, JAMA [11]");
   s.addNotes("20:00 · Khera 2016 [11]: proporción con ≥5 %: placebo 23 %, orlistat 44 %, naltrexona/bupropión 55 %, liraglutida 63 %, fentermina/topiramato 75 %. Exceso de pérdida frente a placebo: 8,8; 5,3; 5,0 y 2,6 kg. Liraglutida y naltrexona/bupropión tuvieron más abandono por efectos adversos. Ojo: se omitió a propósito un metaanálisis en red de Lancet 2022 que fue retractado.");
 
+  // --- comparativos visuales
+  barras(p,++n,"Peso: cuánto más que el placebo","Kilos adicionales perdidos frente a placebo a 1 año · metaanálisis en red",
+    ["Fentermina/\ntopiramato","Liraglutida *","Naltrexona/\nbupropión","Orlistat"],[8.8,5.3,5.0,2.6],null,"kg adicionales",null,"kg",
+    "Fuente: Khera 2016, JAMA [11] · * liraglutida se revisa en la clase siguiente",
+    "20:30 · Khera 2016 [11]: exceso de pérdida frente a placebo a 1 año. Fentermina en monoterapia no está en este metaanálisis: en EQUATE [4], 46,2 % perdió ≥5 % con 15 mg frente a 15,5 % con placebo (28 semanas).",{w:8.8,h:2.75,extra:[0.6,4.15,8.8,0.55,"Fentermina sola: 46,2 % perdió ≥5 % (placebo 15,5 %) · EQUATE [4]"]});
+  barras(p,++n,"Menos diabetes","Reducción del riesgo de diabetes tipo 2 frente a placebo",
+    ["Orlistat\n(XENDOS, 4 años)","Fentermina/topiramato\n7,5/46 (SEQUEL)","Fentermina/topiramato\n15/92 (SEQUEL)"],[37.3,70.5,78.7],null,"% de reducción del riesgo",null,"%",
+    "Fuentes: Torgerson 2004 [3] · Garvey 2014 [12] (personas con prediabetes o síndrome metabólico, 108 semanas)",
+    "21:00 · XENDOS [3]: incidencia 6,2 % frente a 9,0 %, reducción de 37,3 %, explicada por el subgrupo con intolerancia a la glucosa. SEQUEL, subanálisis [12]: reducción de 70,5 % y 78,7 % en la incidencia anualizada en personas con prediabetes o síndrome metabólico. Naltrexona/bupropión y fentermina sola: sin datos de prevención de diabetes en lo revisado. Son estudios distintos: no comparar las barras entre sí como si fueran un mismo ensayo.");
+  mapaCalor(p,++n,"Cuadro comparativo","Qué aporta cada fármaco más allá del peso",
+    ["Peso","Riesgo de diabetes","Lípidos","Presión arterial","Glucemia","Apetito / ansiedad por comer","Ánimo y ansiedad"],
+    [["Orlistat",["+","2,6 kg más que placebo"],["++","−37,3 % (XENDOS)"],["?","Sin datos"],["?","Sin datos"],["?","Sin datos"],["=","No actúa en el apetito"],["=","Sin efecto central"]],
+     ["Fentermina",["+","≥5 %: 46,2 % vs 15,5 %"],["?","Sin datos"],["?","Sin datos"],["!","Evitar en HTA no controlada (FT)"],["?","Sin datos"],["+","Reduce el apetito"],["!","Insomnio, nerviosismo (FT)"]],
+     ["Fentermina/ topiramato",["++","8,8 kg más que placebo"],["++","−70,5 a −78,7 %"],["+","TG, CT, LDL y HDL (EQUIP)"],["+","PAS y PAD (EQUIP)"],["+","Glucosa en ayunas (EQUIP)"],["+","Reduce el apetito"],["!","Ansiedad 8 % vs 3 %; depresión 7 % vs 4 %"]],
+     ["Naltrexona/ bupropión",["+","5,0 kg más que placebo"],["?","Sin datos"],["+","TG y HDL (COR-Diabetes)"],["=","+1,5 transitorio, luego −1 mmHg"],["++","HbA1c −0,6 vs −0,1"],["+","Apetito y recompensa"],["=","Sin más depresión que placebo"]]],
+    "Fuentes: Khera 2016 [11] · Torgerson 2004 [3] · Aronne 2013 [4] · Gadde 2011 [5] · Allison 2012 [6] · Greenway 2010 [8] · Hollander 2013 [9] · Garvey 2014 [12] · (FT)",
+    "21:30 · Cuadro de síntesis. Verde oscuro: beneficio con cifra en un ensayo. Verde claro: mejoría significativa reportada sin cifra en el resumen, o efecto por mecanismo. Gris: neutro. Ámbar: precaución. Blanco: sin datos en los resúmenes revisados. La columna «apetito / ansiedad por comer» refleja el mecanismo de acción: los resúmenes revisados no reportan escalas de deseo de comer. La columna «ánimo y ansiedad» es de seguridad: CONQUER [5] y COR-I [8]. Lípidos y presión: EQUIP [6] y COR-Diabetes [9] reportan mejoría significativa; COR-BMOD [13] reporta mejoría de los marcadores de riesgo cardiometabólico.");
+
   // --- 8. Elegir
   s=p.addSlide(); encabezado(s,"Cómo elegir según el paciente","Las contraindicaciones mandan (FT)");
   tabla(s,[["Si el paciente tiene…","Evitar","Considerar"],
@@ -452,7 +502,7 @@ function deckC1(){
                   "Elegir según las contraindicaciones y evaluar a los 3 meses: <5 % de pérdida, cambiar de estrategia."],
     "28:00 · Tres mensajes. Puente: en la clase siguiente, los agonistas de GLP-1.");
   bibliografia(p,++n,R1,0,6,"Bibliografía (1 de 2)");
-  bibliografia(p,++n,R1,6,11,"Bibliografía (2 de 2)");
+  bibliografia(p,++n,R1,6,13,"Bibliografía (2 de 2)");
   cierre(p,"Siguiente clase · M3 · C2 · Agonistas del receptor de GLP-1");
   separador(p,"Para seguir aprendiendo","Resumen visual · autoevaluación · información para el paciente");
   mapa(p,++n,"Farmacoterapia para obesidad",[
@@ -507,6 +557,13 @@ const R2=[
  "Jastreboff AM, Kaplan LM, Davies MJ, et al. Retatrutide, a triple hormone receptor agonist, for treatment of obesity. N Engl J Med. 2026;395(18):1781-93. doi:10.1056/NEJMoa2604169",
  "Fonseca VA, Alvarado-Ruiz R, Raccah D, et al. Efficacy and safety of the once-daily GLP-1 receptor agonist lixisenatide in monotherapy: a randomized, double-blind, placebo-controlled trial in patients with type 2 diabetes (GetGoal-Mono). Diabetes Care. 2012;35(6):1225-31. doi:10.2337/dc11-1935",
  "Pfeffer MA, Claggett B, Diaz R, et al. Lixisenatide in patients with type 2 diabetes and acute coronary syndrome. N Engl J Med. 2015;373(23):2247-57. doi:10.1056/NEJMoa1509225",
+ "le Roux CW, Astrup A, Fujioka K, et al. 3 years of liraglutide versus placebo for type 2 diabetes risk reduction and weight management in individuals with prediabetes: a randomised, double-blind trial. Lancet. 2017;389(10077):1399-409. doi:10.1016/S0140-6736(17)30069-7",
+ "Jastreboff AM, le Roux CW, Stefanski A, et al. Tirzepatide for obesity treatment and diabetes prevention. N Engl J Med. 2025;392(10):958-71. doi:10.1056/NEJMoa2410819",
+ "Armstrong MJ, Gaunt P, Aithal GP, et al. Liraglutide safety and efficacy in patients with non-alcoholic steatohepatitis (LEAN). Lancet. 2016;387(10019):679-90. doi:10.1016/S0140-6736(15)00803-X",
+ "Sanyal AJ, Newsome PN, Kliers I, et al. Phase 3 trial of semaglutide in metabolic dysfunction-associated steatohepatitis. N Engl J Med. 2025;392(21):2089-99. doi:10.1056/NEJMoa2413258",
+ "Loomba R, Hartman ML, Lawitz EJ, et al. Tirzepatide for metabolic dysfunction-associated steatohepatitis with liver fibrosis. N Engl J Med. 2024;391(4):299-310. doi:10.1056/NEJMoa2401943",
+ "Sanyal AJ, Kaplan LM, Frias JP, et al. Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial. Nat Med. 2024;30(7):2037-48. doi:10.1038/s41591-024-03018-2",
+ "Bellido V, le Roux CW, Ekinci EI, et al. Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2): a double-blind, parallel-group, randomised, placebo-controlled, phase 3 trial. Lancet. 2026;408(10563):1455-72. doi:10.1016/S0140-6736(26)01861-1",
 ];
 
 function deckC2(){
@@ -603,11 +660,12 @@ function deckC2(){
   pie(s,++n,"Fuentes: Wadden 2021, STEP 3 [4] · Garvey 2022, STEP 5 [6] · Rubino 2022, STEP 8 [7]");
   s.addNotes("13:00 · STEP 3 [4]: −16,0 % frente a −5,7 %. STEP 5 [6]: −15,2 % frente a −2,6 % a 104 semanas. STEP 8 [7]: −15,8 % con semaglutida semanal frente a −6,4 % con liraglutida diaria.");
 
-  s=p.addSlide(); encabezado(s,"Simple, dual y triple: cuánto peso","Ensayos distintos, con poblaciones y duraciones distintas: no son comparables entre sí");
-  cifras(s,[["−14,9 %","semaglutida 2,4 mg · 68 semanas (STEP 1)",TEAL],["−20,9 %","tirzepatida 15 mg · 72 semanas (SURMOUNT-1)",TEAL],["−25,0 %","retatrutida 12 mg · 80 semanas (TRIUMPH-1)",GOLD]],1.5);
-  caja(s,0.6,3.25,8.8,1.35,"Comparación directa, SURMOUNT-5 (72 semanas): tirzepatida −20,2 % frente a semaglutida −13,7 %. El detalle de tirzepatida y retatrutida, en M3 · C3.",{fs:12.5,bold:true});
-  pie(s,++n,"Fuentes: Wilding 2021 [3] · Jastreboff 2022 [17] · Aronne 2025, SURMOUNT-5 [18] · Jastreboff 2026, TRIUMPH-1 [19]");
-  s.addNotes("15:00 · Solo panorama. STEP 1 [3]: −14,9 % frente a −2,4 %. SURMOUNT-1 [17]: −15,0 %, −19,5 % y −20,9 % con 5, 10 y 15 mg frente a −3,1 %. TRIUMPH-1 [19]: −17,6 %, −23,7 % y −25,0 % con 4, 9 y 12 mg frente a −3,9 % a 80 semanas. SURMOUNT-5 [18], abierto: −20,2 % frente a −13,7 %. Advertir que no se comparan ensayos distintos entre sí; la única comparación directa es SURMOUNT-5. Remitir a M3 · C3.");
+  barras(p,++n,"Simple, dual y triple: cuánto peso","% de cambio de peso frente a placebo · ensayos distintos, no comparables entre sí",
+    ["Liraglutida 3,0 mg\n160 semanas","Semaglutida 2,4 mg\n68 semanas","Tirzepatida 15 mg\n72 semanas","Retatrutida 12 mg\n80 semanas"],
+    [-6.1,-14.9,-20.9,-25.0],[-1.9,-2.4,-3.1,-3.9],"Fármaco","Placebo","%",
+    "Fuentes: le Roux 2017 [22] · Wilding 2021 [3] · Jastreboff 2022 [17] · Jastreboff 2026, TRIUMPH-1 [19] · SURMOUNT-5 [18]",
+    "15:00 · Panorama. Liraglutida a 160 semanas en personas con prediabetes [22]; semaglutida STEP 1 [3]; tirzepatida SURMOUNT-1 [17]; retatrutida TRIUMPH-1 [19], aún en investigación. Lixisenatida no aparece: en GetGoal-Mono el peso bajó lo mismo que con placebo [20]. La única comparación directa es SURMOUNT-5 [18]: tirzepatida −20,2 % frente a semaglutida −13,7 %. El detalle de tirzepatida y retatrutida, en M3 · C3.",
+    {fmt:'0.0',h:2.75,extra:[0.6,4.15,8.8,0.55,"Comparación directa (SURMOUNT-5, 72 semanas): tirzepatida −20,2 % frente a semaglutida −13,7 % [18]"]});
 
   s=p.addSlide(); encabezado(s,"Otras poblaciones y otra vía");
   tabla(s,[["Ensayo","Población","Resultado"],
@@ -623,6 +681,26 @@ function deckC2(){
   caja(s,0.6,3.3,8.8,1.3,"El beneficio cardiovascular y renal se desarrolla en M6 · C3.",{fs:12.5,fondo:WARM,color:INK});
   pie(s,++n,"Fuente: Lincoff 2023, SELECT [14]");
   s.addNotes("16:30 · Solo una lámina: SELECT [14], 17 604 pacientes; muerte cardiovascular, infarto o ictus no fatal: 6,5 % frente a 8,0 % (HR 0,80; IC 95 % 0,72–0,90). Suspensión por eventos adversos: 16,6 % frente a 8,2 %. Remitir a M6 · C3.");
+
+  barras(p,++n,"Menos diabetes","% que desarrolló diabetes tipo 2 · personas con obesidad y prediabetes",
+    ["Liraglutida 3,0 mg\n160 semanas","Tirzepatida\n176 semanas"],[2,1.3],[6,13.3],"Fármaco","Placebo","%",
+    "Fuentes: le Roux 2017, SCALE [22] · Jastreboff 2025, SURMOUNT-1 a 3 años [23]",
+    "16:00 · Liraglutida [22]: 2 % frente a 6 %; tiempo hasta la diabetes 2,7 veces más largo (HR 0,21). Tirzepatida [23]: 1,3 % frente a 13,3 % (HR 0,07); 17 semanas después de suspender, 2,4 % frente a 13,7 %. Semaglutida y retatrutida: sin datos de prevención de diabetes en lo revisado.",
+    {fmt:'0.0',w:5.6,extra:[6.4,1.6,3.0,2.4,"Riesgo relativo frente a placebo:\n\nLiraglutida HR 0,21\nTirzepatida HR 0,07\n\nAl suspender tirzepatida, el riesgo sube: 2,4 % frente a 13,7 %"]});
+  barras(p,++n,"Hígado graso","% con resolución de esteatohepatitis (MASH) sin empeorar la fibrosis",
+    ["Liraglutida 1,8 mg\n48 sem (LEAN)","Semaglutida 2,4 mg\n72 sem (ESSENCE)","Tirzepatida 15 mg\n52 sem (SYNERGY)"],[39,62.9,62],[9,34.3,10],"Fármaco","Placebo","%",
+    "Fuentes: Armstrong 2016 [24] · Sanyal 2025 [25] · Loomba 2024 [26] · Sanyal 2024 [27]",
+    "16:30 · LEAN [24]: 39 % frente a 9 % (fase 2, 52 pacientes). ESSENCE [25]: 62,9 % frente a 34,3 % (fase 3, F2–F3); mejoría de fibrosis 36,8 % frente a 22,4 %. SYNERGY-NASH [26]: 62 % frente a 10 % con 15 mg (fase 2); fibrosis 51 % frente a 30 %. Retatrutida [27]: otro desenlace, grasa hepática normal (<5 %) a 24 semanas en 86 % con 12 mg frente a 0 % con placebo. Ensayos distintos: no comparar barras entre sí.",
+    {fmt:'0.0',w:5.9,extra:[6.7,1.5,2.7,3.0,"Retatrutida 12 mg (fase 2):\n\n86 % normalizó la grasa hepática a 24 semanas (placebo 0 %)\n\nEs otro desenlace: resonancia, no biopsia"]});
+  mapaCalor(p,++n,"Cuadro comparativo de la familia","Qué aporta cada molécula más allá del peso",
+    ["Peso","Riesgo de diabetes","Lípidos","Presión arterial","Hígado graso","Eventos cardiovasculares"],
+    [["Lixisenatida",["=","≈ −2 kg, igual a placebo"],["?","Indicada en DM2"],["?","Sin datos"],["?","Sin datos"],["?","Sin datos"],["=","Neutra (ELIXA)"]],
+     ["Liraglutida 3,0 mg",["++","−6,1 % (3 años)"],["++","HR 0,21"],["+","Mejor control metabólico *"],["+","Mejor control metabólico *"],["++","MASH 39 % vs 9 % (1,8 mg)"],["?","Sin datos en obesidad"]],
+     ["Semaglutida 2,4 mg",["++","−14,9 %"],["?","Sin datos"],["+","Factores cardiometabólicos *"],["+","Factores cardiometabólicos *"],["++","MASH 62,9 % vs 34,3 %"],["++","HR 0,80 (SELECT)"]],
+     ["Tirzepatida",["++","−20,9 %"],["++","HR 0,07"],["+","Todas las medidas cardiometabólicas *"],["+","Todas las medidas cardiometabólicas *"],["++","MASH 62 % vs 10 % (fase 2)"],["?","Sin datos en lo revisado"]],
+     ["Retatrutida (investigación)",["++","−25,0 %"],["?","Sin datos"],["?","Sin datos"],["!","Hipotensión 5–6 % (TRIUMPH-2)"],["++","Grasa hepática normal 86 %"],["?","Sin datos"]]],
+    "* El resumen reporta mejoría significativa sin cifras. Fuentes: [3] [14] [17] [19] [20] [21] [22] [23] [24] [25] [26] [27] [28]",
+    "17:00 · Síntesis visual. Verde oscuro: cifra en un ensayo. Verde claro: mejoría significativa descrita en el resumen sin cifras (SCALE [2], STEP 1 [3], SURMOUNT-1 [17]). Ámbar: precaución; la hipotensión con retatrutida 9 y 12 mg (5 % y 6 % frente a <1 %) es de TRIUMPH-2 [28]. Blanco: no hallado en los resúmenes revisados; no significa que no exista evidencia. Las cifras de lípidos y presión arterial están en los artículos completos y conviene añadirlas antes de grabar.");
 
   // --- 4. Suspensión
   s=p.addSlide(); encabezado(s,"¿Qué pasa al suspenderlo?","STEP 4 · todos recibieron semaglutida 20 semanas y luego se aleatorizaron");
@@ -694,7 +772,7 @@ function deckC2(){
     "28:00 · Tres mensajes. Puente: en la clase siguiente, tirzepatida y terapias nuevas (M3 · C3).");
   bibliografia(p,++n,R2,0,8,"Bibliografía (1 de 3)");
   bibliografia(p,++n,R2,8,16,"Bibliografía (2 de 3)");
-  bibliografia(p,++n,R2,16,21,"Bibliografía (3 de 3)");
+  bibliografia(p,++n,R2,16,28,"Bibliografía (3 de 3)");
   cierre(p,"Siguiente clase · M3 · C3 · Tirzepatida y terapias nuevas");
   separador(p,"Para seguir aprendiendo","Resumen visual · autoevaluación · información para el paciente");
   mapa(p,++n,"Agonistas de GLP-1: simples, duales y triples",[
