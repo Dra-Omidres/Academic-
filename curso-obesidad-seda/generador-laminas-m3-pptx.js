@@ -199,6 +199,79 @@ function cierre(p,puente){
   s.addNotes("Despedida y puente a la clase siguiente.");
 }
 
+
+// ---------------- complementos (07/12/2026) ----------------
+function flecha(s,x1,y1,x2,y2){
+  s.addShape("line",{x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x2-x1)||0.001,h:Math.abs(y2-y1)||0.001,
+    flipH:x2<x1,line:{color:GREY,width:1.5,endArrowType:"triangle"}});
+}
+function nodo(s,x,y,w,h,txt,tipo){
+  const est={ini:[TEAL,W],dec:[GOLD,W],acc:[PALE,TEAL2],fin:[TEAL2,W],alt:[WARM,INK]}[tipo||"acc"];
+  s.addShape(tipo==="dec"?"diamond":"roundRect",{x,y,w,h,fill:{color:est[0]},rectRadius:0.08,
+    line:{color:tipo==="acc"||tipo==="alt"?MINT:est[0],width:1}});
+  s.addText(txt,{x:x+(tipo==="dec"?0.25:0.1),y,w:w-(tipo==="dec"?0.5:0.2),h,fontFace:F,fontSize:10,bold:true,
+    color:est[1],align:"center",valign:"middle",isTextBox:true,margin:0,fit:"shrink"});
+}
+function separador(p,titulo,sub){
+  const s=p.addSlide(); s.background={color:TEAL2};
+  s.addText("MATERIAL COMPLEMENTARIO",{x:0.75,y:1.6,w:8.5,h:0.35,fontFace:F,fontSize:12,bold:true,color:GOLD,
+    charSpacing:2,isTextBox:true,margin:0});
+  s.addText(titulo,{x:0.75,y:2.0,w:8.5,h:0.8,fontFace:F,fontSize:30,bold:true,color:W,isTextBox:true,margin:0});
+  s.addText(sub,{x:0.75,y:2.9,w:8.3,h:0.8,fontFace:F,fontSize:13,color:MINT,isTextBox:true,margin:0,fit:"shrink"});
+  s.addNotes("Estas láminas no forman parte de los 30 minutos grabados: son para publicar junto con la clase en el aula virtual (repaso, autoevaluación y material para pacientes).");
+}
+function mapa(p,n,centro,ramas,fuente){
+  const s=p.addSlide(); encabezado(s,"Resumen visual","La clase en una lámina");
+  const cx=3.75,cy=2.55,cw=2.5,ch=1.0;
+  const pos=[[0.6,1.4],[6.6,1.4],[0.6,3.55],[6.6,3.55]];
+  ramas.forEach(([t,c],i)=>{
+    const [x,y]=pos[i], w=2.8, h=1.2;
+    const x1=i%2?x:x+w, y1=y+h/2, x2=i%2?cx+cw*0.85:cx+cw*0.15, y2=cy+ch/2;
+    s.addShape("line",{x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x2-x1),h:Math.abs(y2-y1)||0.001,
+      flipV:(x2-x1)*(y2-y1)<0,line:{color:MINT,width:2}});
+    s.addShape("roundRect",{x,y,w,h,fill:{color:i%2?WARM:PALE},rectRadius:0.1,line:{color:i%2?GOLD:TEAL,width:1.2}});
+    s.addText(t,{x:x+0.12,y:y+0.08,w:w-0.24,h:0.3,fontFace:F,fontSize:12,bold:true,color:TEAL2,isTextBox:true,margin:0});
+    s.addText(c,{x:x+0.12,y:y+0.4,w:w-0.24,h:h-0.48,fontFace:F,fontSize:9.5,color:INK,valign:"top",
+      isTextBox:true,margin:0,fit:"shrink"});
+  });
+  s.addShape("ellipse",{x:cx,y:cy,w:cw,h:ch,fill:{color:TEAL}});
+  s.addText(centro,{x:cx+0.15,y:cy,w:cw-0.3,h:ch,fontFace:F,fontSize:13,bold:true,color:W,align:"center",
+    valign:"middle",isTextBox:true,margin:0,fit:"shrink"});
+  pie(s,n,fuente);
+  s.addNotes("Lámina de repaso para el aula virtual. Cada dato está desarrollado y citado en las láminas de la clase.");
+}
+function preguntas(p,n,qs){
+  let s=p.addSlide(); encabezado(s,"Autoevaluación","Elija una respuesta por pregunta");
+  qs.forEach(([q,ops],i)=>{
+    const y=1.3+i*0.72;
+    s.addText(`${i+1}. ${q}`,{x:0.6,y,w:8.8,h:0.32,fontFace:F,fontSize:11.5,bold:true,color:TEAL2,isTextBox:true,margin:0,fit:"shrink"});
+    s.addText(ops.map((o,j)=>`${"ABCD"[j]}) ${o}`).join("     "),{x:0.85,y:y+0.31,w:8.55,h:0.34,fontFace:F,
+      fontSize:10.5,color:INK,isTextBox:true,margin:0,fit:"shrink"});
+  });
+  pie(s,n); s.addNotes("Preguntas para el aula virtual o para el examen del módulo. Las respuestas están en la lámina siguiente.");
+  return s;
+}
+function respuestas(p,n,rs){
+  const s=p.addSlide(); encabezado(s,"Respuestas","Con la fuente de cada una");
+  tabla(s,[["Pregunta","Respuesta","Por qué"],...rs.map((r,i)=>[String(i+1),r[0],r[1]])],{colW:[1.0,1.2,6.6],fs:11,y:1.4});
+  pie(s,n); s.addNotes("Clave de respuestas.");
+}
+function paciente(p,n,titulo,bloques,notas){
+  const s=p.addSlide(); s.background={color:W};
+  s.addShape("rect",{x:0,y:0,w:10,h:1.1,fill:{color:TEAL}});
+  s.addText(titulo,{x:0.6,y:0.18,w:8.8,h:0.5,fontFace:F,fontSize:24,bold:true,color:W,isTextBox:true,margin:0});
+  s.addText("Información para usted · Converse cualquier duda con su médico",{x:0.6,y:0.66,w:8.8,h:0.3,fontFace:F,
+    fontSize:11,italic:true,color:MINT,isTextBox:true,margin:0});
+  bloques.forEach(([ico,t,c],i)=>{
+    const col=i%2,row=Math.floor(i/2),x=0.6+col*4.5,y=1.35+row*1.25;
+    s.addShape("roundRect",{x,y,w:4.3,h:1.1,fill:{color:row===2?WARM:PALE},rectRadius:0.1,line:{color:MINT,width:1}});
+    s.addText(ico,{x:x+0.12,y,w:0.6,h:1.1,fontFace:F,fontSize:24,align:"center",valign:"middle",isTextBox:true,margin:0});
+    s.addText(t,{x:x+0.8,y:y+0.1,w:3.35,h:0.3,fontFace:F,fontSize:13,bold:true,color:TEAL2,isTextBox:true,margin:0});
+    s.addText(c,{x:x+0.8,y:y+0.4,w:3.35,h:0.65,fontFace:F,fontSize:10.5,color:INK,valign:"top",isTextBox:true,margin:0,fit:"shrink"});
+  });
+  pie(s,n); s.addNotes(notas);
+}
+
 // =====================================================================
 // M3 · C1 · FARMACOTERAPIA PARA OBESIDAD
 // =====================================================================
@@ -360,6 +433,20 @@ function deckC1(){
               ["Seguimiento","Control a las 12 semanas con la dosis de mantenimiento: si bajó ≥5 %, continuar; si no, cambiar."]],
     "25:00 · Caso inventado para la clase. Preguntar a la audiencia antes de mostrar la decisión. Si la presión no estuviera controlada, la opción sería orlistat, o un agonista de GLP-1 (clase siguiente).");
 
+  // --- algoritmo
+  s=p.addSlide(); encabezado(s,"Algoritmo de decisión","Del diagnóstico a la evaluación de la respuesta");
+  nodo(s,0.6,1.4,2.6,0.75,"Adulto con IMC ≥30, o ≥27 con una complicación","ini");
+  nodo(s,3.6,1.3,2.8,0.95,"¿Respuesta suficiente al estilo de vida?","dec");
+  nodo(s,6.8,1.4,2.6,0.75,"Sí: continuar el estilo de vida y vigilar","alt");
+  nodo(s,3.6,2.65,2.8,0.75,"No: elegir el fármaco según las contraindicaciones","acc");
+  nodo(s,3.6,3.7,2.8,0.7,"Escalar hasta la dosis de mantenimiento","acc");
+  nodo(s,0.6,3.7,2.6,0.7,"12 semanas: ≥5 % de pérdida → continuar","fin");
+  nodo(s,6.8,3.7,2.6,0.7,"12 semanas: <5 % → suspender y cambiar","alt");
+  flecha(s,3.2,1.78,3.6,1.78); flecha(s,6.4,1.78,6.8,1.78); flecha(s,5.0,2.25,5.0,2.65);
+  flecha(s,5.0,3.4,5.0,3.7); flecha(s,3.6,4.05,3.2,4.05); flecha(s,6.4,4.05,6.8,4.05);
+  pie(s,++n,"Fuentes: Grunvald 2022 [2] · Apovian 2015 [1] · (FT) contraindicaciones");
+  s.addNotes("24:00 · Algoritmo que resume la clase. La regla de las 12 semanas viene de la Endocrine Society [1]; verificar su redacción en el texto completo. La elección del fármaco sigue la tabla de contraindicaciones (FT).");
+
   mensajes(p,++n,["Indicar fármaco con IMC ≥30, o ≥27 con complicaciones, cuando el estilo de vida no basta: se suma, no lo reemplaza.",
                   "Fentermina/topiramato es el más eficaz de este grupo; orlistat, el más modesto.",
                   "Elegir según las contraindicaciones y evaluar a los 3 meses: <5 % de pérdida, cambiar de estrategia."],
@@ -367,6 +454,31 @@ function deckC1(){
   bibliografia(p,++n,R1,0,6,"Bibliografía (1 de 2)");
   bibliografia(p,++n,R1,6,11,"Bibliografía (2 de 2)");
   cierre(p,"Siguiente clase · M3 · C2 · Agonistas del receptor de GLP-1");
+  separador(p,"Para seguir aprendiendo","Resumen visual · autoevaluación · información para el paciente");
+  mapa(p,++n,"Farmacoterapia para obesidad",[
+    ["A quién","IMC ≥30, o ≥27 con complicación, si el estilo de vida no basta. Se suma, no reemplaza."],
+    ["Qué fármaco","Fentermina/topiramato: el más eficaz del grupo. Orlistat: el más modesto."],
+    ["Cuidado con","Hipertensión no controlada, convulsiones, opioides, glaucoma y embarazo (FT)."],
+    ["Cuándo revisar","A las 12 semanas: <5 % de pérdida, cambiar de estrategia."]],
+    "Fuentes: Grunvald 2022 [2] · Khera 2016 [11] · Apovian 2015 [1]");
+  preguntas(p,++n,[
+    ["¿Desde qué IMC se considera un fármaco si hay una complicación relacionada con el peso?",["25 kg/m²","27 kg/m²","30 kg/m²","35 kg/m²"]],
+    ["En CONQUER, ¿qué porcentaje perdió ≥5 % con fentermina/topiramato 15/92 mg?",["21 %","48 %","62 %","70 %"]],
+    ["¿En cuál de estos pacientes evitaría naltrexona/bupropión?",["Prediabetes","Epilepsia","Dislipidemia","Osteoartritis"]],
+    ["Según el metaanálisis de Khera 2016, ¿cuál fue el fármaco menos eficaz?",["Orlistat","Liraglutida","Naltrexona/bupropión","Fentermina/topiramato"]],
+    ["Con dosis de mantenimiento, ¿qué hacer si a las 12 semanas perdió menos del 5 %?",["Duplicar la dosis","Continuar igual","Suspender y cambiar de estrategia","Añadir un segundo fármaco sin evaluar"]]]);
+  respuestas(p,++n,[["B","IMC ≥27 con complicación (guía AGA 2022 [2])."],["D","70 % frente a 21 % con placebo (CONQUER [5])."],
+    ["B","Las convulsiones contraindican el bupropión (FT)."],["A","44 % logró ≥5 %; 2,6 kg más que placebo (Khera [11])."],
+    ["C","Regla de la Endocrine Society 2015 [1]."]]);
+  paciente(p,++n,"Su tratamiento para el peso",[
+    ["💊","Qué es","Un medicamento que ayuda a comer menos o a absorber menos grasa. Funciona junto con la alimentación y el movimiento, no en su lugar."],
+    ["📅","Cómo tomarlo","Tal como se lo indicó su médico. La dosis puede subir poco a poco las primeras semanas."],
+    ["⚖️","Qué esperar","Una pérdida gradual de peso. A los 3 meses su médico revisará si le está funcionando."],
+    ["🤢","Molestias posibles","Según el medicamento: boca seca, estreñimiento, náuseas o cambios en las deposiciones. Suelen mejorar."],
+    ["🚫","No lo tome si","Está embarazada o planea estarlo. Avise a su médico todos los medicamentos que usa."],
+    ["📞","Consulte pronto si","Siente palpitaciones, presión alta, tristeza intensa o cambios de ánimo."]],
+    "Lámina para el paciente. Lenguaje sencillo. Las advertencias generales provienen de las fichas técnicas (FT); adaptar a cada fármaco al entregarla.");
+
   return p;
 }
 
@@ -523,6 +635,20 @@ function deckC2(){
               ["Semana 10","Náuseas con 1,0 mg. Se mantiene la dosis 4 semanas más hasta que ceden; luego se sigue subiendo."],
               ["Conversación clave","Desde el inicio se habló de tratamiento de largo plazo y de lo que pasa al suspender."]],
     "26:30 · Caso inventado para la clase. Muestra la escalada flexible y la conversación sobre la duración del tratamiento.");
+  // --- algoritmo
+  s=p.addSlide(); encabezado(s,"Algoritmo práctico","Inicio, escalada y manejo de los síntomas");
+  nodo(s,0.6,1.35,2.6,0.8,"Indicación de fármaco para la obesidad","ini");
+  nodo(s,3.6,1.35,2.8,0.8,"Descartar contraindicaciones: CMT o MEN 2, embarazo (FT)","acc");
+  nodo(s,6.8,1.35,2.6,0.8,"Conversar: tratamiento de largo plazo","acc");
+  nodo(s,6.8,2.55,2.6,0.75,"Iniciar dosis baja y subir cada 4 semanas (FT)","acc");
+  nodo(s,3.6,2.45,2.8,0.95,"¿Síntomas digestivos molestos?","dec");
+  nodo(s,0.6,2.55,2.6,0.75,"Sí: mantener la dosis hasta que cedan","alt");
+  nodo(s,3.6,3.75,2.8,0.75,"No: seguir subiendo hasta el mantenimiento (o 1,7 mg si no tolera)","fin");
+  flecha(s,3.2,1.75,3.6,1.75); flecha(s,6.4,1.75,6.8,1.75); flecha(s,8.1,2.15,8.1,2.55);
+  flecha(s,6.8,2.92,6.4,2.92); flecha(s,3.6,2.92,3.2,2.92); flecha(s,5.0,3.4,5.0,3.75);
+  pie(s,++n,"Fuentes: Rubino 2022, STEP 8 [7] · Wharton 2022 [12] · Rubino 2021, STEP 4 [5] · (FT) ficha técnica");
+  s.addNotes("27:00 · Algoritmo que resume la parte práctica. La opción de quedarse en 1,7 mg viene de STEP 8 [7]. Escalada cada 4 semanas y contraindicaciones: ficha técnica (FT).");
+
   mensajes(p,++n,["Actúan sobre el apetito y la saciedad: la pérdida de peso es clínicamente relevante y se sostiene a dos años.",
                   "Al suspenderlos, el peso vuelve: se plantean como tratamiento crónico.",
                   "Los efectos gastrointestinales se previenen con una escalada lenta."],
@@ -530,6 +656,31 @@ function deckC2(){
   bibliografia(p,++n,R2,0,8,"Bibliografía (1 de 2)");
   bibliografia(p,++n,R2,8,16,"Bibliografía (2 de 2)");
   cierre(p,"Siguiente clase · M3 · C3 · Tirzepatida y terapias nuevas");
+  separador(p,"Para seguir aprendiendo","Resumen visual · autoevaluación · información para el paciente");
+  mapa(p,++n,"Agonistas del receptor de GLP-1",[
+    ["Cómo actúan","Más saciedad, menos apetito y vaciamiento gástrico más lento: se come menos."],
+    ["Cuánto ayudan","Semaglutida 2,4 mg: −14,9 % a 68 semanas (STEP 1); el efecto se sostiene a 2 años."],
+    ["Al suspender","El peso vuelve: dos tercios en un año. Es un tratamiento crónico."],
+    ["Seguridad","Síntomas digestivos frecuentes y transitorios: escalar despacio. Vigilar vesícula."]],
+    "Fuentes: Drucker 2018 [1] · Wilding 2021 [3] · Wilding 2022 [11] · Wharton 2022 [12] · He 2022 [13]");
+  preguntas(p,++n,[
+    ["¿Por qué bajan el peso los agonistas de GLP-1?",["Aumentan el gasto calórico","El paciente come menos","Impiden absorber grasa","Aumentan la diuresis"]],
+    ["En STEP 1, ¿cuánto peso perdió el grupo con semaglutida 2,4 mg a 68 semanas?",["−6,4 %","−9,6 %","−14,9 %","−20,0 %"]],
+    ["En STEP 4, ¿qué ocurrió con quien pasó de semaglutida a placebo?",["Siguió perdiendo peso","Mantuvo el peso","Recuperó 6,9 %","Recuperó todo el peso"]],
+    ["¿Cuál es la mejor medida para prevenir los síntomas digestivos?",["Iniciar con la dosis máxima","Escalar la dosis lentamente","Tomarlo en ayunas prolongado","Suspender cada semana"]],
+    ["¿Cuál es una contraindicación según la ficha técnica?",["Hipotiroidismo","Antecedente familiar de carcinoma medular de tiroides","Dislipidemia","Hígado graso"]]]);
+  respuestas(p,++n,[["B","Actúan sobre el apetito y la saciedad (Drucker [1])."],["C","−14,9 % frente a −2,4 % (STEP 1 [3])."],
+    ["C","Quien continuó perdió 7,9 % más (STEP 4 [5])."],["B","Los síntomas se concentran en la escalada (Wharton [12])."],
+    ["B","Carcinoma medular de tiroides o MEN 2 (FT)."]]);
+  paciente(p,++n,"Su medicamento para el peso",[
+    ["💉","Qué es","Un medicamento que le ayuda a sentirse satisfecho antes y a comer menos. Acompaña a la alimentación y al movimiento."],
+    ["📅","Cómo usarlo","Siempre el mismo día de la semana (o cada día, según el que use). La dosis sube poco a poco, cada 4 semanas."],
+    ["🍽️","Para sentirse mejor","Coma porciones pequeñas, despacio, y pare al sentirse lleno. Evite comidas muy grasosas."],
+    ["⏳","Es de largo plazo","Si lo deja, el peso tiende a volver. No lo suspenda por su cuenta: hable antes con su médico."],
+    ["🚫","Avise a su médico si","Planea un embarazo, va a tener una cirugía o una endoscopia."],
+    ["📞","Consulte pronto si","Tiene dolor de barriga fuerte que no se quita, vómitos que no paran o cambios en la vista."]],
+    "Lámina para el paciente. Lenguaje sencillo. Dolor abdominal intenso persistente (posible pancreatitis) y planificación del embarazo: ficha técnica (FT). Cirugía y endoscopia: guía multisocietaria 2024 [16]. Recuperación del peso al suspender: STEP 4 [5] y extensión de STEP 1 [11]. Cambios en la vista: señal de NAION [15], presentada con prudencia.");
+
   return p;
 }
 
