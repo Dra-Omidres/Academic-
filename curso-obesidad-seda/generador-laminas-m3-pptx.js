@@ -1,0 +1,540 @@
+// Láminas de las clases M3 · C1 (Farmacoterapia para obesidad) y M3 · C2 (Agonistas del
+// receptor de GLP-1). Ambas las dicta la Dra. Omidres Pérez de Carvelli (07/12/2026): M3 · C1
+// quedó vacante el 12/11 cuando el Dr. Vanegas la dejó.
+//
+// Mismo diseño que SEDA_Plantilla_Ponentes.pptx (plantilla-ponentes-generador.js).
+// Referencias: verificadas en PubMed el 07/12/2026 (título, revista, volumen, páginas, DOI) y
+// comprobadas contra la lista de retractaciones. Cada cifra se copió del resumen publicado.
+// Excluida a propósito: Shi Q et al. Lancet 2022;399:259-69 (metaanálisis en red), que PubMed
+// marca como «Retracted Publication».
+// (FT) = dato de ficha técnica, no de un artículo: verificar con la ficha aprobada por ARCSA.
+// Solo denominaciones genéricas: un auspiciante comercializa un agonista de GLP-1.
+//
+// Uso:  NODE_PATH=<carpeta con pptxgenjs> node generador-laminas-m3-pptx.js
+// Salida: SEDA_Laminas_M3C1_Farmacoterapia.pptx · SEDA_Laminas_M3C2_GLP1.pptx
+
+const pptxgen = require("pptxgenjs");
+
+const TEAL="0D5A62", TEAL2="094247", GOLD="B8852B", MINT="C8E1DF",
+      PALE="EDF5F4", WARM="FBF1DC", INK="1A2325", GREY="5F7073", W="FFFFFF", RED="9C0006";
+const F="Arial";
+
+const PONENTE="Dra. Omidres Pérez de Carvelli";
+const CURSO="Curso virtual de actualización en obesidad, diabetes, nutrición clínica y salud digital  ·  SEDA";
+
+function nuevo(titulo){
+  const p=new pptxgen();
+  p.layout="LAYOUT_16x9";
+  p.author=PONENTE; p.company="SEDA"; p.title=titulo;
+  return p;
+}
+
+// ---------------- piezas ----------------
+function encabezado(s,txt,sub){
+  s.background={color:W};
+  s.addShape("rect",{x:0,y:0,w:0.16,h:5.625,fill:{color:TEAL}});
+  s.addText(txt,{x:0.6,y:0.36,w:8.9,h:0.6,fontFace:F,fontSize:24,bold:true,color:TEAL,
+    isTextBox:true,margin:0,fit:"shrink"});
+  if(sub) s.addText(sub,{x:0.6,y:0.98,w:8.9,h:0.3,fontFace:F,fontSize:11.5,color:GREY,
+    italic:true,isTextBox:true,margin:0});
+}
+function pie(s,n,fuente){
+  if(fuente) s.addText(fuente,{x:0.6,y:4.86,w:8.8,h:0.26,fontFace:F,fontSize:7.5,color:GREY,
+    isTextBox:true,margin:0});
+  s.addText(CURSO,{x:0.6,y:5.18,w:7.8,h:0.24,fontFace:F,fontSize:7.5,color:GREY,isTextBox:true,margin:0});
+  s.addText(String(n),{x:9.0,y:5.18,w:0.45,h:0.24,fontFace:F,fontSize:9,color:GOLD,bold:true,
+    align:"right",isTextBox:true,margin:0});
+}
+function vinetas(s,items,o){
+  o=o||{};
+  s.addText(items.map((t,i)=>({text:t,options:{bullet:{indent:14},breakLine:i<items.length-1}})),
+    {x:o.x||0.6,y:o.y||1.5,w:o.w||8.8,h:o.h||3.2,fontFace:F,fontSize:o.fs||14,color:INK,
+     paraSpaceAfter:o.sp||8,valign:"top",isTextBox:true,margin:0,fit:"shrink"});
+}
+function caja(s,x,y,w,h,txt,o){
+  o=o||{};
+  s.addShape("roundRect",{x,y,w,h,fill:{color:o.fondo||PALE},rectRadius:0.08,
+    line:{color:o.borde||MINT,width:1}});
+  s.addText(txt,{x:x+0.2,y:y+0.12,w:w-0.4,h:h-0.24,fontFace:F,fontSize:o.fs||12,
+    color:o.color||TEAL2,bold:!!o.bold,valign:o.valign||"middle",align:o.align||"left",
+    isTextBox:true,margin:0,fit:"shrink"});
+}
+function tarjetas(s,cards,y,h){
+  const n=cards.length, gap=0.2, w=(8.8-gap*(n-1))/n;
+  cards.forEach(([t,c],i)=>{
+    const x=0.6+i*(w+gap);
+    s.addShape("roundRect",{x,y,w,h,fill:{color:PALE},rectRadius:0.1,line:{color:MINT,width:1}});
+    s.addShape("ellipse",{x:x+0.2,y:y+0.2,w:0.42,h:0.42,fill:{color:GOLD}});
+    s.addText(String(i+1),{x:x+0.2,y:y+0.2,w:0.42,h:0.42,fontFace:F,fontSize:14,bold:true,
+      color:W,align:"center",valign:"middle",isTextBox:true,margin:0});
+    s.addText(t,{x:x+0.75,y:y+0.2,w:w-0.9,h:0.45,fontFace:F,fontSize:13,bold:true,color:TEAL2,
+      valign:"middle",isTextBox:true,margin:0,fit:"shrink"});
+    s.addText(c,{x:x+0.2,y:y+0.78,w:w-0.4,h:h-0.95,fontFace:F,fontSize:11,color:INK,
+      valign:"top",isTextBox:true,margin:0,fit:"shrink"});
+  });
+}
+function cifras(s,items,y){
+  // items: [cifra, etiqueta, colorCifra]
+  const n=items.length, gap=0.2, w=(8.8-gap*(n-1))/n;
+  items.forEach(([c,t,col],i)=>{
+    const x=0.6+i*(w+gap);
+    s.addShape("roundRect",{x,y,w,h:1.55,fill:{color:i%2?W:PALE},rectRadius:0.1,line:{color:MINT,width:1}});
+    s.addText(c,{x,y:y+0.12,w,h:0.75,fontFace:F,fontSize:30,bold:true,color:col||TEAL,
+      align:"center",valign:"middle",isTextBox:true,margin:0,fit:"shrink"});
+    s.addText(t,{x:x+0.15,y:y+0.88,w:w-0.3,h:0.6,fontFace:F,fontSize:10.5,color:INK,
+      align:"center",valign:"top",isTextBox:true,margin:0,fit:"shrink"});
+  });
+}
+function tabla(s,filas,o){
+  o=o||{};
+  const cab=filas[0].map(t=>({text:t,options:{bold:true,color:W,fill:{color:TEAL},fontSize:o.fsh||11}}));
+  const cuerpo=filas.slice(1).map((f,i)=>f.map((t,j)=>({text:t,options:{
+    fill:{color:i%2?W:PALE},bold:j===0,color:j===0?TEAL2:INK,fontSize:o.fs||11}})));
+  s.addTable([cab,...cuerpo],{x:o.x||0.6,y:o.y||1.45,w:o.w||8.8,colW:o.colW,fontFace:F,
+    border:{type:"solid",pt:0.5,color:MINT},valign:"middle",margin:[3,5,3,5],autoPage:false});
+}
+function portada(p,titulo,modulo,notas){
+  const s=p.addSlide(); s.background={color:TEAL2};
+  s.addShape("ellipse",{x:8.05,y:-1.25,w:3.6,h:3.6,fill:{color:TEAL,transparency:55}});
+  s.addShape("ellipse",{x:-1.1,y:3.5,w:2.9,h:2.9,fill:{color:TEAL,transparency:65}});
+  s.addText("SOCIEDAD DE ENDOCRINOLOGÍA Y DIABETES DEL AUSTRO",{x:0.75,y:0.62,w:8.5,h:0.3,
+    fontFace:F,fontSize:10,bold:true,color:MINT,charSpacing:1.6,isTextBox:true,margin:0});
+  s.addText(titulo,{x:0.75,y:1.4,w:8.3,h:1.5,fontFace:F,fontSize:34,bold:true,color:W,
+    valign:"middle",isTextBox:true,margin:0,fit:"shrink"});
+  s.addShape("roundRect",{x:0.75,y:3.05,w:2.05,h:0.4,fill:{color:GOLD},rectRadius:0.06});
+  s.addText(modulo,{x:0.75,y:3.05,w:2.05,h:0.4,fontFace:F,fontSize:10,bold:true,color:W,
+    align:"center",valign:"middle",isTextBox:true,margin:0});
+  s.addText(PONENTE,{x:0.75,y:3.72,w:8.2,h:0.36,fontFace:F,fontSize:17,bold:true,color:W,isTextBox:true,margin:0});
+  s.addText("Medicina Interna · Endocrinología y Metabolismo · Cuenca, Ecuador",{x:0.75,y:4.12,w:8.2,h:0.32,
+    fontFace:F,fontSize:12,color:MINT,isTextBox:true,margin:0});
+  s.addText("Programa de educación continua  ·  Noviembre 2026 – enero 2027",{x:0.75,y:4.82,w:8.5,h:0.3,
+    fontFace:F,fontSize:10,color:MINT,isTextBox:true,margin:0});
+  s.addNotes(notas);
+}
+function datosPonente(p,n){
+  const s=p.addSlide(); encabezado(s,"Datos de la ponente","Diapositiva obligatoria");
+  s.addShape("roundRect",{x:0.6,y:1.5,w:2.65,h:3.1,fill:{color:PALE},rectRadius:0.1,line:{color:MINT,width:1}});
+  s.addText("Fotografía\nprofesional",{x:0.6,y:1.5,w:2.65,h:3.1,fontFace:F,fontSize:12,color:GREY,
+    align:"center",valign:"middle",italic:true,isTextBox:true,margin:0});
+  const d=[["Nombre","Dra. Omidres Pérez de Carvelli"],
+           ["Especialidad","Medicina Interna · Endocrinología y Metabolismo"],
+           ["Institución","[completar]"],
+           ["Ciudad y país","Cuenca, Ecuador"],
+           ["En este curso","Coordinadora docente · Sociedad de Endocrinología y Diabetes del Austro"]];
+  let y=1.55;
+  d.forEach(([k,v])=>{
+    s.addText(k,{x:3.55,y,w:5.85,h:0.26,fontFace:F,fontSize:12,bold:true,color:TEAL2,isTextBox:true,margin:0});
+    s.addText(v,{x:3.55,y:y+0.27,w:5.85,h:0.28,fontFace:F,fontSize:12,color:INK,isTextBox:true,margin:0});
+    y+=0.62;
+  });
+  pie(s,n);
+  s.addNotes("Insertar la fotografía y completar la institución, tal como deben figurar en el certificado. La matriz del curso tiene ese dato vacío.");
+}
+function conflicto(p,n,extra){
+  const s=p.addSlide(); encabezado(s,"Declaración de conflicto de interés","Diapositiva obligatoria · se muestra y se lee en voz alta");
+  caja(s,0.6,1.5,8.8,1.25,"Soy socia (50 %) y Presidenta de Omisalud Cía. Ltda., empresa que opera la plataforma saludelearning.com, donde se dicta este curso. La contratación y el cobro se hacen con la compañía; no recibo pago personal por el curso. La docencia es ad honorem.",{fs:12.5,color:INK,fondo:PALE});
+  caja(s,0.6,2.95,8.8,0.95,"No tengo vínculos personales (honorarios, consultorías, investigación ni viajes) con los laboratorios que comercializan los fármacos de esta clase en los últimos 24 meses.",{fs:12.5,color:INK,fondo:W});
+  s.addText(extra,{x:0.6,y:4.1,w:8.8,h:0.55,fontFace:F,fontSize:11,bold:true,color:TEAL2,isTextBox:true,margin:0,fit:"shrink"});
+  pie(s,n);
+  s.addNotes("Texto tomado de su declaración de conflicto de interés del expediente (conflictos-de-interes-expediente.md, sección 12). ANTES DE GRABAR: confirmar la segunda frase. La declaración del expediente solo cubre a los tres auspiciantes del curso; esta lámina la amplía a todos los laboratorios de los fármacos de la clase. Si hubiera algún vínculo, reemplazarla.");
+}
+function objetivos(p,n,obs){
+  const s=p.addSlide(); encabezado(s,"Objetivos de aprendizaje","Al terminar esta clase, el participante podrá:");
+  obs.forEach((t,i)=>{
+    const y=1.5+i*1.06;
+    s.addShape("roundRect",{x:0.6,y,w:8.8,h:0.9,fill:{color:PALE},rectRadius:0.08,line:{color:MINT,width:1}});
+    s.addShape("ellipse",{x:0.86,y:y+0.23,w:0.44,h:0.44,fill:{color:TEAL}});
+    s.addText(String(i+1),{x:0.86,y:y+0.23,w:0.44,h:0.44,fontFace:F,fontSize:16,bold:true,color:W,
+      align:"center",valign:"middle",isTextBox:true,margin:0});
+    s.addText(t,{x:1.48,y:y+0.12,w:7.75,h:0.66,fontFace:F,fontSize:13,color:INK,valign:"middle",
+      isTextBox:true,margin:0,fit:"shrink"});
+  });
+  pie(s,n);
+  s.addNotes("Leer los tres objetivos. Son los mismos que se evalúan al final del módulo.");
+}
+function caso(p,n,bloques,notas){
+  const s=p.addSlide(); encabezado(s,"Caso clínico","Caso ilustrativo, construido para la clase · no corresponde a un paciente real");
+  bloques.forEach(([t,c],i)=>{
+    const col=i%2,row=Math.floor(i/2),x=0.6+col*4.5,y=1.45+row*1.62;
+    s.addShape("roundRect",{x,y,w:4.3,h:1.45,fill:{color:PALE},rectRadius:0.08,line:{color:MINT,width:1}});
+    s.addText(t,{x:x+0.22,y:y+0.12,w:3.85,h:0.3,fontFace:F,fontSize:13,bold:true,color:TEAL2,isTextBox:true,margin:0});
+    s.addText(c,{x:x+0.22,y:y+0.45,w:3.85,h:0.92,fontFace:F,fontSize:11,color:INK,valign:"top",
+      isTextBox:true,margin:0,fit:"shrink"});
+  });
+  pie(s,n);
+  s.addNotes(notas);
+}
+function mensajes(p,n,ms,notas){
+  const s=p.addSlide(); encabezado(s,"Mensajes para llevar a casa");
+  ms.forEach((t,i)=>{
+    const y=1.35+i*1.12;
+    s.addShape("roundRect",{x:0.6,y,w:8.8,h:0.96,fill:{color:TEAL},rectRadius:0.08});
+    s.addShape("ellipse",{x:0.88,y:y+0.26,w:0.44,h:0.44,fill:{color:GOLD}});
+    s.addText(String(i+1),{x:0.88,y:y+0.26,w:0.44,h:0.44,fontFace:F,fontSize:16,bold:true,color:W,
+      align:"center",valign:"middle",isTextBox:true,margin:0});
+    s.addText(t,{x:1.5,y:y+0.1,w:7.7,h:0.76,fontFace:F,fontSize:13,bold:true,color:W,valign:"middle",
+      isTextBox:true,margin:0,fit:"shrink"});
+  });
+  pie(s,n);
+  s.addNotes(notas);
+}
+function bibliografia(p,n,refs,desde,hasta,titulo){
+  const s=p.addSlide(); encabezado(s,titulo||"Bibliografía","Formato Vancouver · verificadas en PubMed el 07/12/2026");
+  const sel=refs.slice(desde,hasta);
+  s.addText(sel.map((r,i)=>({text:`${desde+i+1}. ${r}`,options:{breakLine:i<sel.length-1}})),
+    {x:0.6,y:1.42,w:8.8,h:3.4,fontFace:F,fontSize:8.6,color:INK,paraSpaceAfter:4,valign:"top",
+     isTextBox:true,margin:0,fit:"shrink"});
+  pie(s,n);
+  s.addNotes("Referencias comprobadas una a una en PubMed (título, revista, volumen, páginas y DOI) y contra la lista de publicaciones retractadas.");
+}
+function cierre(p,puente){
+  const s=p.addSlide(); s.background={color:TEAL2};
+  s.addShape("ellipse",{x:-1.3,y:-1.3,w:3.4,h:3.4,fill:{color:TEAL,transparency:60}});
+  s.addShape("ellipse",{x:7.9,y:3.3,w:3.3,h:3.3,fill:{color:TEAL,transparency:60}});
+  s.addText("Gracias",{x:0.75,y:1.6,w:8.5,h:0.95,fontFace:F,fontSize:44,bold:true,color:W,isTextBox:true,margin:0});
+  s.addText(PONENTE+"  ·  info@draomidresperez.com",{x:0.75,y:2.62,w:8.5,h:0.34,fontFace:F,fontSize:14,color:MINT,isTextBox:true,margin:0});
+  s.addText(puente,{x:0.75,y:3.3,w:8.3,h:0.6,fontFace:F,fontSize:12,italic:true,color:W,isTextBox:true,margin:0,fit:"shrink"});
+  s.addText("Sociedad de Endocrinología y Diabetes del Austro",{x:0.75,y:4.76,w:8.5,h:0.3,fontFace:F,
+    fontSize:10,bold:true,color:MINT,charSpacing:1.2,isTextBox:true,margin:0});
+  s.addNotes("Despedida y puente a la clase siguiente.");
+}
+
+// =====================================================================
+// M3 · C1 · FARMACOTERAPIA PARA OBESIDAD
+// =====================================================================
+const R1=[
+ "Apovian CM, Aronne LJ, Bessesen DH, et al. Pharmacological management of obesity: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2015;100(2):342-62. doi:10.1210/jc.2014-3415",
+ "Grunvald E, Shah R, Hernaez R, et al. AGA clinical practice guideline on pharmacological interventions for adults with obesity. Gastroenterology. 2022;163(5):1198-225. doi:10.1053/j.gastro.2022.08.045",
+ "Torgerson JS, Hauptman J, Boldrin MN, Sjöström L. XENical in the prevention of diabetes in obese subjects (XENDOS) study. Diabetes Care. 2004;27(1):155-61. doi:10.2337/diacare.27.1.155",
+ "Aronne LJ, Wadden TA, Peterson C, et al. Evaluation of phentermine and topiramate versus phentermine/topiramate extended-release in obese adults. Obesity (Silver Spring). 2013;21(11):2163-71. doi:10.1002/oby.20584",
+ "Gadde KM, Allison DB, Ryan DH, et al. Effects of low-dose, controlled-release, phentermine plus topiramate combination on weight and associated comorbidities in overweight and obese adults (CONQUER). Lancet. 2011;377(9774):1341-52. doi:10.1016/S0140-6736(11)60205-5",
+ "Allison DB, Gadde KM, Garvey WT, et al. Controlled-release phentermine/topiramate in severely obese adults: a randomized controlled trial (EQUIP). Obesity (Silver Spring). 2012;20(2):330-42. doi:10.1038/oby.2011.330",
+ "Garvey WT, Ryan DH, Look M, et al. Two-year sustained weight loss and metabolic benefits with controlled-release phentermine/topiramate in obese and overweight adults (SEQUEL). Am J Clin Nutr. 2012;95(2):297-308. doi:10.3945/ajcn.111.024927",
+ "Greenway FL, Fujioka K, Plodkowski RA, et al. Effect of naltrexone plus bupropion on weight loss in overweight and obese adults (COR-I). Lancet. 2010;376(9741):595-605. doi:10.1016/S0140-6736(10)60888-4",
+ "Hollander P, Gupta AK, Plodkowski R, et al. Effects of naltrexone sustained-release/bupropion sustained-release combination therapy on body weight and glycemic parameters in overweight and obese patients with type 2 diabetes. Diabetes Care. 2013;36(12):4022-9. doi:10.2337/dc13-0234",
+ "Nissen SE, Wolski KE, Prcela L, et al. Effect of naltrexone-bupropion on major adverse cardiovascular events in overweight and obese patients with cardiovascular risk factors: a randomized clinical trial. JAMA. 2016;315(10):990-1004. doi:10.1001/jama.2016.1558",
+ "Khera R, Murad MH, Chandar AK, et al. Association of pharmacological treatments for obesity with weight loss and adverse events: a systematic review and meta-analysis. JAMA. 2016;315(22):2424-34. doi:10.1001/jama.2016.7602",
+];
+
+function deckC1(){
+  const p=nuevo("M3 · C1 · Farmacoterapia para obesidad");
+  let n=0, s;
+  portada(p,"Farmacoterapia para obesidad: orlistat, fentermina, fentermina/topiramato y naltrexona/bupropión","MÓDULO 3 · CLASE 1",
+    "00:00 · Bienvenida. Esta clase cubre los fármacos clásicos para la obesidad. Los agonistas de GLP-1 se ven en la clase siguiente (M3 · C2) y la tirzepatida en M3 · C3.");
+  datosPonente(p,++n);
+  conflicto(p,++n,"Se mencionan solo denominaciones genéricas. La disponibilidad de cada fármaco en Ecuador puede variar.");
+  objetivos(p,++n,[
+    "Identificar a quién está indicado un fármaco para la obesidad y cuándo evaluar la respuesta.",
+    "Describir el mecanismo, la dosis y la eficacia de orlistat, fentermina, fentermina/topiramato y naltrexona/bupropión.",
+    "Elegir el fármaco según el perfil del paciente, sus comorbilidades y sus contraindicaciones."]);
+
+  // --- 1. Por qué y a quién
+  s=p.addSlide(); encabezado(s,"¿A quién indicamos un fármaco?","Las guías coinciden en el umbral");
+  cifras(s,[["IMC ≥ 30","kg/m²",TEAL],["IMC ≥ 27","kg/m² con una complicación relacionada con el peso",TEAL],
+            ["+","respuesta insuficiente a la intervención en el estilo de vida",GOLD]],1.5);
+  caja(s,0.6,3.3,8.8,1.3,"El fármaco se suma al cambio de alimentación y actividad física; no lo reemplaza. La AGA recomienda de forma fuerte la farmacoterapia en estos adultos cuando la intervención en el estilo de vida no basta.",{fs:12.5,color:INK});
+  pie(s,++n,"Fuentes: Apovian 2015 [1] · Grunvald 2022, guía AGA [2]");
+  s.addNotes("02:00 · La obesidad es una enfermedad crónica y el tratamiento farmacológico también lo es. Umbral: IMC ≥30, o ≥27 con complicaciones (hipertensión, dislipidemia, diabetes o prediabetes, apnea del sueño, entre otras), cuando el estilo de vida solo no alcanzó. Cifras y recomendación: resumen de la guía AGA 2022 [2]; la Endocrine Society 2015 [1] coincide.");
+
+  // --- 2. Mapa
+  s=p.addSlide(); encabezado(s,"Dónde actúa cada fármaco","Uno en el intestino; tres en el sistema nervioso central");
+  tabla(s,[["Fármaco","Dónde actúa","Cómo reduce el peso"],
+    ["Orlistat","Intestino","Inhibe la lipasa: parte de la grasa de la comida no se absorbe"],
+    ["Fentermina","Sistema nervioso central","Simpaticomimético: reduce el apetito"],
+    ["Fentermina/topiramato","Sistema nervioso central","Suma el efecto anorexígeno de los dos componentes"],
+    ["Naltrexona/bupropión","Sistema nervioso central (hipotálamo y circuito de recompensa)","Reduce el apetito y el deseo de comer"]],
+    {colW:[2.3,2.6,3.9],fs:12,y:1.5});
+  caja(s,0.6,3.95,8.8,0.75,"Los agonistas de GLP-1 (liraglutida, semaglutida) se revisan en la clase siguiente.",{fs:12,fondo:WARM});
+  pie(s,++n,"Fuentes: Apovian 2015 [1] · Greenway 2010 [8]");
+  s.addNotes("04:00 · Mapa de la clase. Orlistat es el único de acción periférica. Los otros tres actúan en el sistema nervioso central. Naltrexona/bupropión: combinación diseñada para acciones complementarias en las vías centrales que regulan el peso (Greenway 2010, COR-I [8]).");
+
+  // --- 3. Orlistat
+  s=p.addSlide(); encabezado(s,"Orlistat","Inhibidor de la lipasa gastrointestinal");
+  vinetas(s,["120 mg tres veces al día, con las comidas que contienen grasa",
+             "No actúa en el cerebro: el efecto depende de la grasa que se come",
+             "Efectos adversos gastrointestinales: heces oleosas, urgencia, flatulencia (FT)",
+             "Puede reducir la absorción de vitaminas liposolubles: considerar un suplemento (FT)"],{w:5.2,fs:13.5});
+  caja(s,6.0,1.5,3.4,3.1,"XENDOS\n4 años · 3 305 personas\n\nOrlistat −5,8 kg\nPlacebo −3,0 kg\n\nCompletaron el tratamiento: 52 % frente a 34 %",{fs:13,bold:true,align:"center"});
+  pie(s,++n,"Fuentes: Torgerson 2004, XENDOS [3] · (FT) ficha técnica");
+  s.addNotes("06:00 · Dosis según XENDOS [3]: 120 mg tres veces al día. A 4 años: −5,8 kg con orlistat frente a −3,0 kg con placebo. Solo el 52 % completó el tratamiento con orlistat (34 % con placebo): la adherencia es su punto débil. Efectos gastrointestinales y vitaminas liposolubles: ficha técnica (FT), verificar con la ficha de ARCSA.");
+
+  s=p.addSlide(); encabezado(s,"Orlistat en la prevención de la diabetes","XENDOS · 4 años de seguimiento");
+  cifras(s,[["9,0 %","incidencia acumulada de diabetes con placebo",GREY],
+            ["6,2 %","con orlistat",TEAL],["−37,3 %","reducción del riesgo",GOLD]],1.5);
+  caja(s,0.6,3.3,8.8,1.3,"El beneficio se explicó por el subgrupo con intolerancia a la glucosa al inicio. La guía AGA 2022 sugiere no usar orlistat frente a las otras opciones, por su menor eficacia.",{fs:12.5,color:INK});
+  pie(s,++n,"Fuentes: Torgerson 2004 [3] · Grunvald 2022 [2]");
+  s.addNotes("07:30 · XENDOS [3]: incidencia de diabetes 9,0 % con placebo frente a 6,2 % con orlistat; reducción del riesgo de 37,3 %. El análisis exploratorio atribuyó el efecto a quienes tenían intolerancia a la glucosa. La AGA 2022 [2] sugiere en contra de orlistat. Mensaje: es una opción, no la primera.");
+
+  // --- 4. Fentermina
+  s=p.addSlide(); encabezado(s,"Fentermina","Simpaticomimético de acción central");
+  vinetas(s,["Reduce el apetito",
+             "Monoterapia en EQUATE (28 semanas): perdieron ≥5 % del peso el 46,2 % con 15 mg y el 43,3 % con 7,5 mg, frente al 15,5 % con placebo",
+             "La guía AGA la sugiere, con evidencia de baja certeza",
+             "Su ficha técnica la aprueba para uso de corto plazo (FT)",
+             "Evitar en enfermedad cardiovascular, hipertensión no controlada, hipertiroidismo, glaucoma o uso de IMAO (FT)"],{fs:13.5});
+  pie(s,++n,"Fuentes: Aronne 2013, EQUATE [4] · Grunvald 2022 [2] · (FT) ficha técnica");
+  s.addNotes("09:00 · EQUATE [4] comparó cada componente solo y la combinación: con fentermina 15 mg, 46,2 % logró ≥5 % de pérdida; con 7,5 mg, 43,3 %; con placebo, 15,5 %. AGA 2022 [2]: sugerencia con baja certeza de evidencia. Duración aprobada y contraindicaciones: ficha técnica (FT). Disponibilidad en Ecuador: POR CONFIRMAR.");
+
+  // --- 5. PHEN/TPM
+  s=p.addSlide(); encabezado(s,"Fentermina/topiramato","Combinación de liberación prolongada · escalada de dosis");
+  tabla(s,[["Paso","Dosis (fentermina/topiramato)","Uso"],
+    ["Inicio","3,75/23 mg","Dosis de inicio (FT)"],["Dosis media","7,5/46 mg","Dosis de mantenimiento habitual"],
+    ["Dosis alta","15/92 mg","Si la respuesta es insuficiente"]],{colW:[2.0,3.4,3.4],fs:12.5,y:1.5});
+  caja(s,0.6,3.3,8.8,1.3,"En EQUATE, la combinación logró más pérdida de peso que cada componente por separado, con dosis menores de cada uno.",{fs:12.5,color:INK});
+  pie(s,++n,"Fuentes: Aronne 2013 [4] · Allison 2012 [6] · (FT) ficha técnica");
+  s.addNotes("10:30 · Las tres dosis son las usadas en los ensayos (3,75/23 en EQUIP [6]; 7,5/46 y 15/92 en CONQUER [5]). El esquema de escalada exacto y los tiempos entre pasos: ficha técnica (FT). EQUATE [4]: a 28 semanas, −8,5 % y −9,2 % con la combinación frente a −1,7 % con placebo, superior a cada componente.");
+
+  s=p.addSlide(); encabezado(s,"Fentermina/topiramato: la evidencia","CONQUER · 56 semanas · 2 487 adultos con IMC 27–45 y comorbilidades");
+  cifras(s,[["−1,2 %","placebo",GREY],["−7,8 %","7,5/46 mg",TEAL],["−9,8 %","15/92 mg",TEAL],["70 %","perdió ≥5 % con 15/92 (21 % con placebo)",GOLD]],1.45);
+  caja(s,0.6,3.2,4.3,1.45,"EQUIP · IMC ≥35\n−10,9 % con 15/92 frente a −1,6 % con placebo",{fs:12.5,bold:true});
+  caja(s,5.1,3.2,4.3,1.45,"SEQUEL · 108 semanas\n−10,5 % con 15/92 frente a −1,8 % con placebo: el efecto se sostiene",{fs:12.5,bold:true});
+  pie(s,++n,"Fuentes: Gadde 2011, CONQUER [5] · Allison 2012, EQUIP [6] · Garvey 2012, SEQUEL [7]");
+  s.addNotes("12:00 · CONQUER [5]: −1,2 % placebo; −7,8 % con 7,5/46; −9,8 % con 15/92. ≥5 % de pérdida: 21 %, 62 % y 70 %. ≥10 %: 7 %, 37 % y 48 %. EQUIP [6], obesidad clase II y III: −1,6 %, −5,1 % (3,75/23) y −10,9 % (15/92). SEQUEL [7], extensión a 108 semanas: −1,8 %, −9,3 % y −10,5 %, con menos diabetes incidente.");
+
+  s=p.addSlide(); encabezado(s,"Fentermina/topiramato: seguridad","Efectos adversos más frecuentes en CONQUER (15/92 mg frente a placebo)");
+  tabla(s,[["Efecto","15/92 mg","Placebo"],["Boca seca","21 %","2 %"],["Parestesias","21 %","2 %"],
+    ["Estreñimiento","17 %","6 %"],["Insomnio","10 %","5 %"],["Mareo","10 %","3 %"],["Disgeusia","10 %","1 %"],
+    ["Eventos relacionados con ansiedad","8 %","3 %"],["Eventos relacionados con depresión","7 %","4 %"]],
+    {colW:[3.0,1.1,1.1],fs:11,y:1.4,x:0.6,w:5.2});
+  caja(s,6.0,1.4,3.4,3.3,"Topiramato es teratogénico: prueba de embarazo y anticoncepción eficaz en mujeres en edad fértil (FT)\n\nVigilar el estado de ánimo, la frecuencia cardíaca y la función cognitiva",{fs:11.5,fondo:WARM,color:INK});
+  pie(s,++n,"Fuentes: Gadde 2011 [5] · Aronne 2013 [4] · (FT) ficha técnica");
+  s.addNotes("13:30 · Cifras de CONQUER [5]. EQUATE [4] encontró deterioro solo en el dominio de atención en la evaluación cognitiva. Teratogenicidad, glaucoma de ángulo cerrado y litiasis renal: ficha técnica (FT).");
+
+  // --- 6. NB
+  s=p.addSlide(); encabezado(s,"Naltrexona/bupropión","Combinación de liberación prolongada · 32/360 mg al día");
+  tarjetas(s,[["Bupropión","Inhibe la recaptación de dopamina y noradrenalina; estimula las neuronas que reducen el apetito."],
+              ["Naltrexona","Antagonista opioide: bloquea el freno que limita la acción del bupropión."],
+              ["Juntos","Menos apetito y menos deseo de comer. Escalada de dosis de 3 a 4 semanas."]],1.5,2.0);
+  caja(s,0.6,3.7,8.8,0.9,"Dosis de mantenimiento: naltrexona 32 mg + bupropión 360 mg al día, en dos tomas.",{fs:12.5,bold:true});
+  pie(s,++n,"Fuentes: Greenway 2010, COR-I [8] · Apovian 2015 [1] · (FT) ficha técnica");
+  s.addNotes("15:00 · COR-I [8] usó naltrexona 32 mg + bupropión 360 mg al día, con escalada de 3 semanas. Mecanismo: acciones complementarias en vías centrales que regulan el peso [8]. Detalle de receptores (POMC y autoinhibición por β-endorfina): explicación habitual en revisiones; verificar con la guía de la Endocrine Society [1] si se quiere mostrar en una figura. Esquema de escalada exacto: ficha técnica (FT).");
+
+  s=p.addSlide(); encabezado(s,"Naltrexona/bupropión: la evidencia","56 semanas en ambos ensayos");
+  cifras(s,[["−6,1 %","COR-I · 32/360 mg",TEAL],["−1,3 %","COR-I · placebo",GREY],["48 %","perdió ≥5 % (16 % con placebo)",GOLD]],1.45);
+  caja(s,0.6,3.2,8.8,1.4,"COR-Diabetes · personas con diabetes tipo 2\nPeso −5,0 % frente a −1,8 % · HbA1c −0,6 % frente a −0,1 %",{fs:13,bold:true});
+  pie(s,++n,"Fuentes: Greenway 2010, COR-I [8] · Hollander 2013, COR-Diabetes [9]");
+  s.addNotes("16:30 · COR-I [8]: −6,1 % con 32/360 frente a −1,3 % con placebo; 48 % frente a 16 % alcanzó ≥5 %. Solo la mitad completó las 56 semanas. COR-Diabetes [9]: −5,0 % frente a −1,8 %; HbA1c −0,6 frente a −0,1 puntos; 44,1 % frente a 26,3 % llegó a HbA1c <7 %.");
+
+  s=p.addSlide(); encabezado(s,"Naltrexona/bupropión: seguridad");
+  vinetas(s,["Náuseas: 29,8 % frente a 5,3 % con placebo (COR-I); también cefalea, estreñimiento, mareo, vómitos y boca seca",
+             "Presión arterial: subida transitoria de ~1,5 mmHg y luego descenso de ~1 mmHg bajo el valor inicial",
+             "Sin más depresión ni ideación suicida que con placebo en los ensayos",
+             "Seguridad cardiovascular: el ensayo LIGHT se detuvo antes de tiempo; sigue sin establecerse",
+             "No usar en convulsiones, hipertensión no controlada, uso de opioides o trastornos de la conducta alimentaria (FT)"],{fs:13});
+  pie(s,++n,"Fuentes: Greenway 2010 [8] · Hollander 2013 [9] · Nissen 2016, LIGHT [10] · (FT) ficha técnica");
+  s.addNotes("18:00 · COR-I [8]: náuseas 29,8 % frente a 5,3 %. Presión: +1,5 mmHg transitorio y luego −1 mmHg. COR-I y COR-Diabetes no mostraron más depresión ni suicidalidad. LIGHT [10]: terminado antes de tiempo tras la divulgación de datos interinos; los autores concluyen que la seguridad cardiovascular sigue incierta. Contraindicaciones: ficha técnica (FT); el bupropión lleva advertencia sobre ideación suicida (FT).");
+
+  // --- 7. Comparación
+  s=p.addSlide(); encabezado(s,"¿Cuánto ayuda cada uno?","Metaanálisis en red · 28 ensayos · 29 018 personas · resultados a 1 año");
+  tabla(s,[["Fármaco","Perdió ≥5 % del peso","Pérdida adicional frente a placebo"],
+    ["Fentermina/topiramato","75 %","8,8 kg"],["Liraglutida *","63 %","5,3 kg"],["Naltrexona/bupropión","55 %","5,0 kg"],
+    ["Orlistat","44 %","2,6 kg"],["Placebo","23 %","—"]],{colW:[3.2,2.8,2.8],fs:12.5,y:1.45});
+  s.addText("* Liraglutida se revisa en la clase siguiente. El metaanálisis no incluyó semaglutida 2,4 mg ni fentermina en monoterapia. Abandono en los ensayos: 30–45 %.",
+    {x:0.6,y:3.95,w:8.8,h:0.6,fontFace:F,fontSize:10.5,italic:true,color:GREY,isTextBox:true,margin:0});
+  pie(s,++n,"Fuente: Khera 2016, JAMA [11]");
+  s.addNotes("20:00 · Khera 2016 [11]: proporción con ≥5 %: placebo 23 %, orlistat 44 %, naltrexona/bupropión 55 %, liraglutida 63 %, fentermina/topiramato 75 %. Exceso de pérdida frente a placebo: 8,8; 5,3; 5,0 y 2,6 kg. Liraglutida y naltrexona/bupropión tuvieron más abandono por efectos adversos. Ojo: se omitió a propósito un metaanálisis en red de Lancet 2022 que fue retractado.");
+
+  // --- 8. Elegir
+  s=p.addSlide(); encabezado(s,"Cómo elegir según el paciente","Las contraindicaciones mandan (FT)");
+  tabla(s,[["Si el paciente tiene…","Evitar","Considerar"],
+    ["Hipertensión no controlada o enfermedad cardiovascular","Fentermina · fentermina/topiramato · naltrexona/bupropión","Orlistat"],
+    ["Epilepsia o antecedente de convulsiones","Naltrexona/bupropión","Otra opción"],
+    ["Uso crónico de opioides","Naltrexona/bupropión","Otra opción"],
+    ["Glaucoma o litiasis renal","Fentermina/topiramato","Otra opción"],
+    ["Posibilidad de embarazo","Todos durante el embarazo","Anticoncepción eficaz"]],{colW:[3.4,3.4,2.0],fs:11,y:1.45});
+  pie(s,++n,"Fuentes: Apovian 2015 [1] · (FT) ficha técnica de cada fármaco");
+  s.addNotes("21:30 · Tabla construida con las contraindicaciones de ficha técnica (FT) de cada fármaco; verificar con las fichas de ARCSA antes de grabar. La guía de la Endocrine Society [1] recomienda elegir según las comorbilidades del paciente. Disponibilidad y costo en Ecuador: POR CONFIRMAR; mencionarlo como factor práctico.");
+
+  // --- 9. Evaluar respuesta
+  s=p.addSlide(); encabezado(s,"¿Funciona? Evaluar a los 3 meses");
+  cifras(s,[["≥ 5 %","de pérdida de peso a las 12 semanas con la dosis de mantenimiento",TEAL],
+            ["< 5 %","suspender y cambiar de estrategia",GOLD]],1.5);
+  caja(s,0.6,3.3,8.8,1.3,"Revisar en cada control: peso, presión arterial, frecuencia cardíaca, estado de ánimo y efectos adversos. El tratamiento eficaz se mantiene: la obesidad es crónica.",{fs:12.5,color:INK});
+  pie(s,++n,"Fuente: Apovian 2015, Endocrine Society [1]");
+  s.addNotes("23:00 · Regla de los 3 meses: si no hay ≥5 % de pérdida tras 3 meses con la dosis de mantenimiento, suspender y buscar otra opción. Está en la guía de la Endocrine Society [1]; VERIFICAR la redacción exacta en el texto completo antes de grabar (el resumen no la incluye).");
+
+  // --- 10. Caso
+  caso(p,++n,[["Presentación","Mujer de 48 años, IMC 34, hipertensión controlada y prediabetes. Lleva 6 meses de cambio de estilo de vida y bajó 2 %."],
+              ["Lo que importa","Ansiedad por comer en la noche. Sin convulsiones, glaucoma ni uso de opioides. No planea embarazo."],
+              ["Decisión","Indicación de fármaco (IMC ≥30 + respuesta insuficiente). Opciones razonables: fentermina/topiramato o naltrexona/bupropión, vigilando la presión."],
+              ["Seguimiento","Control a las 12 semanas con la dosis de mantenimiento: si bajó ≥5 %, continuar; si no, cambiar."]],
+    "25:00 · Caso inventado para la clase. Preguntar a la audiencia antes de mostrar la decisión. Si la presión no estuviera controlada, la opción sería orlistat, o un agonista de GLP-1 (clase siguiente).");
+
+  mensajes(p,++n,["Indicar fármaco con IMC ≥30, o ≥27 con complicaciones, cuando el estilo de vida no basta: se suma, no lo reemplaza.",
+                  "Fentermina/topiramato es el más eficaz de este grupo; orlistat, el más modesto.",
+                  "Elegir según las contraindicaciones y evaluar a los 3 meses: <5 % de pérdida, cambiar de estrategia."],
+    "28:00 · Tres mensajes. Puente: en la clase siguiente, los agonistas de GLP-1.");
+  bibliografia(p,++n,R1,0,6,"Bibliografía (1 de 2)");
+  bibliografia(p,++n,R1,6,11,"Bibliografía (2 de 2)");
+  cierre(p,"Siguiente clase · M3 · C2 · Agonistas del receptor de GLP-1");
+  return p;
+}
+
+// =====================================================================
+// M3 · C2 · AGONISTAS DEL RECEPTOR DE GLP-1
+// =====================================================================
+const R2=[
+ "Drucker DJ. Mechanisms of action and therapeutic application of glucagon-like peptide-1. Cell Metab. 2018;27(4):740-56. doi:10.1016/j.cmet.2018.03.001",
+ "Pi-Sunyer X, Astrup A, Fujioka K, et al. A randomized, controlled trial of 3.0 mg of liraglutide in weight management. N Engl J Med. 2015;373(1):11-22. doi:10.1056/NEJMoa1411892",
+ "Wilding JPH, Batterham RL, Calanna S, et al. Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med. 2021;384(11):989-1002. doi:10.1056/NEJMoa2032183",
+ "Wadden TA, Bailey TS, Billings LK, et al. Effect of subcutaneous semaglutide vs placebo as an adjunct to intensive behavioral therapy on body weight in adults with overweight or obesity: the STEP 3 randomized clinical trial. JAMA. 2021;325(14):1403-13. doi:10.1001/jama.2021.1831",
+ "Rubino D, Abrahamsson N, Davies M, et al. Effect of continued weekly subcutaneous semaglutide vs placebo on weight loss maintenance in adults with overweight or obesity: the STEP 4 randomized clinical trial. JAMA. 2021;325(14):1414-25. doi:10.1001/jama.2021.3224",
+ "Garvey WT, Batterham RL, Bhatta M, et al. Two-year effects of semaglutide in adults with overweight or obesity: the STEP 5 trial. Nat Med. 2022;28(10):2083-91. doi:10.1038/s41591-022-02026-4",
+ "Rubino DM, Greenway FL, Khalid U, et al. Effect of weekly subcutaneous semaglutide vs daily liraglutide on body weight in adults with overweight or obesity without diabetes: the STEP 8 randomized clinical trial. JAMA. 2022;327(2):138-50. doi:10.1001/jama.2021.23619",
+ "Davies M, Færch L, Jeppesen OK, et al. Semaglutide 2·4 mg once a week in adults with overweight or obesity, and type 2 diabetes (STEP 2). Lancet. 2021;397(10278):971-84. doi:10.1016/S0140-6736(21)00213-0",
+ "Weghuber D, Barrett T, Barrientos-Pérez M, et al. Once-weekly semaglutide in adolescents with obesity. N Engl J Med. 2022;387(24):2245-57. doi:10.1056/NEJMoa2208601",
+ "Knop FK, Aroda VR, do Vale RD, et al. Oral semaglutide 50 mg taken once per day in adults with overweight or obesity (OASIS 1). Lancet. 2023;402(10403):705-19. doi:10.1016/S0140-6736(23)01185-6",
+ "Wilding JPH, Batterham RL, Davies M, et al. Weight regain and cardiometabolic effects after withdrawal of semaglutide: the STEP 1 trial extension. Diabetes Obes Metab. 2022;24(8):1553-64. doi:10.1111/dom.14725",
+ "Wharton S, Calanna S, Davies M, et al. Gastrointestinal tolerability of once-weekly semaglutide 2.4 mg in adults with overweight or obesity, and the relationship between gastrointestinal adverse events and weight loss. Diabetes Obes Metab. 2022;24(1):94-105. doi:10.1111/dom.14551",
+ "He L, Wang J, Ping F, et al. Association of glucagon-like peptide-1 receptor agonist use with risk of gallbladder and biliary diseases: a systematic review and meta-analysis of randomized clinical trials. JAMA Intern Med. 2022;182(5):513-9. doi:10.1001/jamainternmed.2022.0338",
+ "Lincoff AM, Brown-Frandsen K, Colhoun HM, et al. Semaglutide and cardiovascular outcomes in obesity without diabetes. N Engl J Med. 2023;389(24):2221-32. doi:10.1056/NEJMoa2307563",
+ "Hathaway JT, Shah MP, Hathaway DB, et al. Risk of nonarteritic anterior ischemic optic neuropathy in patients prescribed semaglutide. JAMA Ophthalmol. 2024;142(8):732-9. doi:10.1001/jamaophthalmol.2024.2296",
+ "Kindel TL, Wang AY, Wadhwa A, et al. Multisociety clinical practice guidance for the safe use of glucagon-like peptide-1 receptor agonists in the perioperative period. Surg Obes Relat Dis. 2024;20(12):1183-6. doi:10.1016/j.soard.2024.08.033",
+];
+
+function deckC2(){
+  const p=nuevo("M3 · C2 · Agonistas del receptor de GLP-1");
+  let n=0, s;
+  portada(p,"Agonistas del receptor de GLP-1 en el tratamiento de la obesidad","MÓDULO 3 · CLASE 2",
+    "00:00 · Bienvenida. Alcance: mecanismo, moléculas y dosis, evidencia en obesidad, suspensión y efectos adversos. Fuera de esta clase: tirzepatida (M3 · C3), uso en diabetes (M4 · C3), beneficio cardiovascular y renal (M6 · C3) y alimentación durante el tratamiento (M5 · C3).");
+  datosPonente(p,++n);
+  conflicto(p,++n,"Se mencionan solo denominaciones genéricas (liraglutida, semaglutida), nunca marcas comerciales.");
+  objetivos(p,++n,["Explicar cómo los agonistas de GLP-1 reducen el peso.",
+                   "Conocer la evidencia en obesidad y qué ocurre al suspender el tratamiento.",
+                   "Prevenir y manejar los efectos adversos más frecuentes."]);
+
+  // --- 1. Mecanismo
+  s=p.addSlide(); encabezado(s,"De la hormona al fármaco","GLP-1: hormona intestinal que se libera al comer");
+  tarjetas(s,[["GLP-1 endógeno","Vida media de minutos: se degrada rápido."],
+              ["Agonista farmacológico","Resistente a la degradación: actúa durante horas (liraglutida, diaria) o días (semaglutida, semanal)."],
+              ["Resultado","El efecto se sostiene en el tiempo y permite usarlo como tratamiento."]],1.5,2.3);
+  pie(s,++n,"Fuente: Drucker 2018 [1]");
+  s.addNotes("02:00 · El GLP-1 endógeno dura minutos en la circulación. Los agonistas se modificaron para resistir la degradación y durar más (Drucker 2018 [1]).");
+
+  s=p.addSlide(); encabezado(s,"¿Por qué baja el peso?","El paciente come menos");
+  tarjetas(s,[["Cerebro","Hipotálamo y tronco encefálico: más saciedad, menos apetito."],
+              ["Estómago","Retrasa el vaciamiento gástrico."],
+              ["Páncreas","Insulina dependiente de glucosa y menos glucagón (se profundiza en M4 · C3)."]],1.5,2.0);
+  caja(s,0.6,3.7,8.8,0.9,"No hace perder calorías por el intestino: reduce la ingesta.",{fs:14,bold:true,fondo:WARM});
+  pie(s,++n,"Fuente: Drucker 2018 [1]");
+  s.addNotes("04:00 · Acción central sobre el apetito y la saciedad, más el retraso del vaciamiento gástrico. Los efectos glucémicos solo se mencionan: el detalle es de M4 · C3. Mensaje clave: el peso baja porque se come menos.");
+
+  // --- 2. Moléculas
+  s=p.addSlide(); encabezado(s,"Moléculas y dosis","Lo que tiene evidencia de fase 3 en obesidad");
+  tabla(s,[["Molécula","Dosis de mantenimiento","Vía y frecuencia"],
+    ["Liraglutida","3,0 mg","Subcutánea, una vez al día"],
+    ["Semaglutida","2,4 mg","Subcutánea, una vez por semana"],
+    ["Semaglutida oral","50 mg","Oral, una vez al día (OASIS 1)"]],{colW:[2.8,3.0,3.0],fs:13,y:1.5});
+  caja(s,0.6,3.4,8.8,1.2,"Qué presentaciones están disponibles hoy en Ecuador: confirmar con ARCSA.",{fs:12,fondo:WARM,color:INK});
+  pie(s,++n,"Fuentes: Pi-Sunyer 2015 [2] · Wilding 2021 [3] · Knop 2023 [10]");
+  s.addNotes("06:00 · Dosis de los ensayos: liraglutida 3,0 mg diaria (SCALE [2]); semaglutida 2,4 mg semanal (STEP 1 [3]); semaglutida oral 50 mg diaria (OASIS 1 [10]). Disponibilidad en Ecuador: POR CONFIRMAR.");
+
+  s=p.addSlide(); encabezado(s,"Escalada de semaglutida 2,4 mg","Subir despacio es la mejor prevención de los efectos gastrointestinales");
+  tabla(s,[["Semanas","1–4","5–8","9–12","13–16","17 en adelante"],
+    ["Dosis semanal","0,25 mg","0,5 mg","1,0 mg","1,7 mg","2,4 mg"]],{fs:13,y:1.55,colW:[1.8,1.4,1.4,1.4,1.4,1.4]});
+  vinetas(s,["16 semanas hasta la dosis de mantenimiento (FT)",
+             "Si no tolera 2,4 mg: en STEP 8 se permitió quedarse en 1,7 mg",
+             "Si persisten los síntomas, no subir la dosis hasta que mejoren"],{y:2.75,h:1.9,fs:13.5});
+  pie(s,++n,"Fuentes: Rubino 2022, STEP 8 [7] · (FT) ficha técnica");
+  s.addNotes("07:30 · Esquema de escalada de 16 semanas: ficha técnica (FT), verificar con la ficha de ARCSA. STEP 8 [7] permitió mantener 1,7 mg en quien no toleraba 2,4 mg. Qué hacer si se olvida una dosis: según ficha técnica (FT).");
+
+  // --- 3. Evidencia
+  s=p.addSlide(); encabezado(s,"SCALE · liraglutida 3,0 mg","56 semanas");
+  cifras(s,[["−8,4 kg","liraglutida",TEAL],["−2,8 kg","placebo",GREY],["63,2 %","perdió ≥5 % del peso",GOLD]],1.5);
+  caja(s,0.6,3.3,8.8,1.3,"Primer agonista de GLP-1 aprobado para el control del peso. Es la referencia con la que se comparó después la semaglutida.",{fs:12.5,color:INK});
+  pie(s,++n,"Fuente: Pi-Sunyer 2015, SCALE [2]");
+  s.addNotes("10:00 · SCALE [2]: −8,4 kg con liraglutida frente a −2,8 kg con placebo a 56 semanas; 63,2 % perdió al menos 5 %.");
+
+  s=p.addSlide(); encabezado(s,"STEP 1 · semaglutida 2,4 mg","68 semanas · adultos con sobrepeso u obesidad sin diabetes");
+  cifras(s,[["−14,9 %","semaglutida",TEAL],["−2,4 %","placebo",GREY],["1 de cada 2","perdió ≥15 % del peso",GOLD]],1.5);
+  caja(s,0.6,3.3,8.8,1.3,"Ambos grupos recibieron además intervención en el estilo de vida: la diferencia es el efecto del fármaco.",{fs:12.5,color:INK});
+  pie(s,++n,"Fuente: Wilding 2021, STEP 1 [3]");
+  s.addNotes("11:30 · STEP 1 [3]: −14,9 % frente a −2,4 %; aproximadamente la mitad perdió ≥15 %. Los dos grupos tuvieron intervención en el estilo de vida.");
+
+  s=p.addSlide(); encabezado(s,"El efecto se suma y se sostiene");
+  tarjetas(s,[["STEP 3","Con terapia conductual intensiva, 68 semanas: −16,0 % frente a −5,7 %."],
+              ["STEP 5","Dos años: −15,2 % frente a −2,6 %. El efecto se mantiene."],
+              ["STEP 8","Comparación directa: semaglutida −15,8 % frente a liraglutida −6,4 %."]],1.5,2.6);
+  pie(s,++n,"Fuentes: Wadden 2021, STEP 3 [4] · Garvey 2022, STEP 5 [6] · Rubino 2022, STEP 8 [7]");
+  s.addNotes("13:00 · STEP 3 [4]: −16,0 % frente a −5,7 %. STEP 5 [6]: −15,2 % frente a −2,6 % a 104 semanas. STEP 8 [7]: −15,8 % con semaglutida semanal frente a −6,4 % con liraglutida diaria.");
+
+  s=p.addSlide(); encabezado(s,"Otras poblaciones y otra vía");
+  tabla(s,[["Ensayo","Población","Resultado"],
+    ["STEP 2","Obesidad y diabetes tipo 2","−9,6 % frente a −3,4 %: la pérdida es menor con diabetes"],
+    ["STEP TEENS","Adolescentes con obesidad","IMC −16,1 % frente a +0,6 %"],
+    ["OASIS 1","Adultos · semaglutida oral 50 mg","−15,1 % frente a −2,4 %"]],{colW:[1.8,3.0,4.0],fs:12.5,y:1.5});
+  caja(s,0.6,3.5,8.8,1.1,"El manejo en la persona con diabetes se profundiza en M4 · C3.",{fs:12,fondo:WARM,color:INK});
+  pie(s,++n,"Fuentes: Davies 2021, STEP 2 [8] · Weghuber 2022, STEP TEENS [9] · Knop 2023, OASIS 1 [10]");
+  s.addNotes("15:00 · STEP 2 [8]: −9,6 % frente a −3,4 %. STEP TEENS [9]: IMC −16,1 % frente a +0,6 %. OASIS 1 [10]: −15,1 % frente a −2,4 %.");
+
+  s=p.addSlide(); encabezado(s,"Más allá del peso: SELECT","Adultos con enfermedad cardiovascular, IMC ≥27 y sin diabetes · seguimiento medio de 39,8 meses");
+  cifras(s,[["6,5 %","eventos cardiovasculares mayores con semaglutida",TEAL],["8,0 %","con placebo",GREY],["HR 0,80","IC 95 % 0,72–0,90",GOLD]],1.5);
+  caja(s,0.6,3.3,8.8,1.3,"El beneficio cardiovascular y renal se desarrolla en M6 · C3.",{fs:12.5,fondo:WARM,color:INK});
+  pie(s,++n,"Fuente: Lincoff 2023, SELECT [14]");
+  s.addNotes("16:30 · Solo una lámina: SELECT [14], 17 604 pacientes; muerte cardiovascular, infarto o ictus no fatal: 6,5 % frente a 8,0 % (HR 0,80; IC 95 % 0,72–0,90). Suspensión por eventos adversos: 16,6 % frente a 8,2 %. Remitir a M6 · C3.");
+
+  // --- 4. Suspensión
+  s=p.addSlide(); encabezado(s,"¿Qué pasa al suspenderlo?","STEP 4 · todos recibieron semaglutida 20 semanas y luego se aleatorizaron");
+  cifras(s,[["−7,9 %","pérdida adicional de quien siguió con semaglutida",TEAL],["+6,9 %","peso recuperado por quien pasó a placebo",RED]],1.5);
+  caja(s,0.6,3.3,8.8,1.3,"La obesidad es una enfermedad crónica: el tratamiento también lo es. Hay que conversarlo con el paciente antes de empezar.",{fs:13,bold:true});
+  pie(s,++n,"Fuente: Rubino 2021, STEP 4 [5]");
+  s.addNotes("18:00 · STEP 4 [5]: tras 20 semanas de semaglutida, quien continuó perdió otro 7,9 %; quien pasó a placebo recuperó 6,9 %.");
+
+  s=p.addSlide(); encabezado(s,"Un año después de suspender","Extensión de STEP 1");
+  vinetas(s,["Se recuperaron dos tercios del peso perdido",
+             "Los factores cardiometabólicos volvieron hacia sus valores iniciales",
+             "Plantear desde el inicio: tratamiento de largo plazo, metas realistas y plan si se suspende"],{fs:15});
+  pie(s,++n,"Fuente: Wilding 2022, STEP 1 extensión [11]");
+  s.addNotes("19:30 · Extensión de STEP 1 [11]: un año después de suspender, se recuperaron dos tercios del peso perdido y las mejoras cardiometabólicas se revirtieron hacia el inicio.");
+
+  // --- 5. Seguridad
+  s=p.addSlide(); encabezado(s,"Efectos gastrointestinales","Análisis de STEP 1 a 3 · semaglutida frente a placebo");
+  tabla(s,[["Efecto","Con semaglutida"],["Náuseas","43,9 % (placebo 16,1 %)"],["Diarrea","29,7 %"],
+    ["Vómitos","24,5 %"],["Estreñimiento","24,2 %"]],{colW:[2.2,3.0],fs:12.5,y:1.45,w:5.2});
+  caja(s,6.0,1.45,3.4,3.2,"Casi todos leves o moderados, transitorios y concentrados en la escalada.\n\nSolo 4,3 % suspendió por ellos.\n\nLa pérdida de peso no depende de tener náuseas.",{fs:12,fondo:WARM,color:INK});
+  pie(s,++n,"Fuente: Wharton 2022 [12]");
+  s.addNotes("21:00 · Wharton 2022 [12]: náuseas 43,9 % frente a 16,1 %; diarrea 29,7 %; vómitos 24,5 %; estreñimiento 24,2 % con semaglutida. Del grupo placebo solo está verificada la cifra de náuseas; si se quieren mostrar las demás, tomarlas del artículo completo. Solo 4,3 % suspendió por efectos gastrointestinales.");
+
+  s=p.addSlide(); encabezado(s,"Cómo prevenirlos y manejarlos");
+  tarjetas(s,[["Escalar despacio","Respetar las 4 semanas por paso; no subir si persisten los síntomas."],
+              ["Comer distinto","Porciones pequeñas, parar al sentir saciedad, evitar comidas muy grasas (detalle en M5 · C3)."],
+              ["Hidratación","Vigilar vómitos o diarrea persistentes y la hidratación."]],1.5,2.5);
+  pie(s,++n,"Fuentes: Wharton 2022 [12] · (FT) ficha técnica");
+  s.addNotes("22:30 · Recomendaciones prácticas. La escalada lenta y no subir dosis con síntomas son la base. La parte nutricional se profundiza en M5 · C3. La vigilancia de la hidratación por riesgo renal ante pérdidas gastrointestinales: ficha técnica (FT).");
+
+  s=p.addSlide(); encabezado(s,"Otros riesgos que conviene conocer");
+  tarjetas(s,[["Vesícula y vías biliares","Metaanálisis de 76 ensayos: RR 1,37; mayor en ensayos de pérdida de peso (RR 2,29), con dosis altas y uso prolongado."],
+              ["Neuropatía óptica (NAION)","Una cohorte retrospectiva de un solo centro encontró asociación. Es una señal, no causalidad demostrada."],
+              ["Cirugía y endoscopia","Riesgo de contenido gástrico retenido: estratificar el riesgo y decidir en conjunto si se suspende."]],1.45,3.15);
+  pie(s,++n,"Fuentes: He 2022 [13] · Hathaway 2024 [15] · Kindel 2024, guía multisocietaria [16]");
+  s.addNotes("24:00 · He 2022 [13]: RR 1,37 global para eventos biliares; 2,29 en ensayos de pérdida de peso. Hathaway 2024 [15]: estudio retrospectivo, un centro; presentarlo con prudencia. Kindel 2024 [16]: guía multisocietaria perioperatoria; no suspender de rutina, evaluar el riesgo de cada caso.");
+
+  s=p.addSlide(); encabezado(s,"Contraindicaciones y precauciones","Según ficha técnica (FT)");
+  vinetas(s,["Antecedente personal o familiar de carcinoma medular de tiroides o de neoplasia endocrina múltiple tipo 2",
+             "Antecedente de pancreatitis: usar con precaución",
+             "Embarazo: no usar; suspender si se planifica un embarazo",
+             "Retinopatía diabética: vigilar si hay mejora rápida de la glucemia"],{fs:14});
+  pie(s,++n,"Fuente: (FT) ficha técnica · verificar con la ficha aprobada por ARCSA");
+  s.addNotes("25:30 · Todo lo de esta lámina es de ficha técnica (FT). Verificar cada punto con la ficha aprobada en Ecuador antes de grabar, en especial el plazo para suspender antes de un embarazo y la advertencia de retinopatía.");
+
+  // --- caso, mensajes, biblio
+  caso(p,++n,[["Presentación","Hombre de 52 años, IMC 37, sin diabetes. Apnea del sueño. Probó dos planes de alimentación y bajó 3 %."],
+              ["Inicio","Semaglutida 0,25 mg semanal, con plan de escalada de 16 semanas y control de síntomas."],
+              ["Semana 10","Náuseas con 1,0 mg. Se mantiene la dosis 4 semanas más hasta que ceden; luego se sigue subiendo."],
+              ["Conversación clave","Desde el inicio se habló de tratamiento de largo plazo y de lo que pasa al suspender."]],
+    "26:30 · Caso inventado para la clase. Muestra la escalada flexible y la conversación sobre la duración del tratamiento.");
+  mensajes(p,++n,["Actúan sobre el apetito y la saciedad: la pérdida de peso es clínicamente relevante y se sostiene a dos años.",
+                  "Al suspenderlos, el peso vuelve: se plantean como tratamiento crónico.",
+                  "Los efectos gastrointestinales se previenen con una escalada lenta."],
+    "28:00 · Tres mensajes. Puente: en la clase siguiente, tirzepatida y terapias nuevas (M3 · C3).");
+  bibliografia(p,++n,R2,0,8,"Bibliografía (1 de 2)");
+  bibliografia(p,++n,R2,8,16,"Bibliografía (2 de 2)");
+  cierre(p,"Siguiente clase · M3 · C3 · Tirzepatida y terapias nuevas");
+  return p;
+}
+
+(async()=>{
+  await deckC1().writeFile({fileName:"SEDA_Laminas_M3C1_Farmacoterapia.pptx"});
+  await deckC2().writeFile({fileName:"SEDA_Laminas_M3C2_GLP1.pptx"});
+  console.log("Generadas las dos presentaciones");
+})();
