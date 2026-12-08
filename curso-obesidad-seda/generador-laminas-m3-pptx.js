@@ -552,28 +552,21 @@ const R2=[
  "Lincoff AM, Brown-Frandsen K, Colhoun HM, et al. Semaglutide and cardiovascular outcomes in obesity without diabetes. N Engl J Med. 2023;389(24):2221-32. doi:10.1056/NEJMoa2307563",
  "Hathaway JT, Shah MP, Hathaway DB, et al. Risk of nonarteritic anterior ischemic optic neuropathy in patients prescribed semaglutide. JAMA Ophthalmol. 2024;142(8):732-9. doi:10.1001/jamaophthalmol.2024.2296",
  "Kindel TL, Wang AY, Wadhwa A, et al. Multisociety clinical practice guidance for the safe use of glucagon-like peptide-1 receptor agonists in the perioperative period. Surg Obes Relat Dis. 2024;20(12):1183-6. doi:10.1016/j.soard.2024.08.033",
- "Jastreboff AM, Aronne LJ, Ahmad NN, et al. Tirzepatide once weekly for the treatment of obesity. N Engl J Med. 2022;387(3):205-16. doi:10.1056/NEJMoa2206038",
- "Aronne LJ, Horn DB, le Roux CW, et al. Tirzepatide as compared with semaglutide for the treatment of obesity. N Engl J Med. 2025;393(1):26-36. doi:10.1056/NEJMoa2416394",
- "Jastreboff AM, Kaplan LM, Davies MJ, et al. Retatrutide, a triple hormone receptor agonist, for treatment of obesity. N Engl J Med. 2026;395(18):1781-93. doi:10.1056/NEJMoa2604169",
  "Fonseca VA, Alvarado-Ruiz R, Raccah D, et al. Efficacy and safety of the once-daily GLP-1 receptor agonist lixisenatide in monotherapy: a randomized, double-blind, placebo-controlled trial in patients with type 2 diabetes (GetGoal-Mono). Diabetes Care. 2012;35(6):1225-31. doi:10.2337/dc11-1935",
  "Pfeffer MA, Claggett B, Diaz R, et al. Lixisenatide in patients with type 2 diabetes and acute coronary syndrome. N Engl J Med. 2015;373(23):2247-57. doi:10.1056/NEJMoa1509225",
  "le Roux CW, Astrup A, Fujioka K, et al. 3 years of liraglutide versus placebo for type 2 diabetes risk reduction and weight management in individuals with prediabetes: a randomised, double-blind trial. Lancet. 2017;389(10077):1399-409. doi:10.1016/S0140-6736(17)30069-7",
- "Jastreboff AM, le Roux CW, Stefanski A, et al. Tirzepatide for obesity treatment and diabetes prevention. N Engl J Med. 2025;392(10):958-71. doi:10.1056/NEJMoa2410819",
  "Armstrong MJ, Gaunt P, Aithal GP, et al. Liraglutide safety and efficacy in patients with non-alcoholic steatohepatitis (LEAN). Lancet. 2016;387(10019):679-90. doi:10.1016/S0140-6736(15)00803-X",
  "Sanyal AJ, Newsome PN, Kliers I, et al. Phase 3 trial of semaglutide in metabolic dysfunction-associated steatohepatitis. N Engl J Med. 2025;392(21):2089-99. doi:10.1056/NEJMoa2413258",
- "Loomba R, Hartman ML, Lawitz EJ, et al. Tirzepatide for metabolic dysfunction-associated steatohepatitis with liver fibrosis. N Engl J Med. 2024;391(4):299-310. doi:10.1056/NEJMoa2401943",
- "Sanyal AJ, Kaplan LM, Frias JP, et al. Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial. Nat Med. 2024;30(7):2037-48. doi:10.1038/s41591-024-03018-2",
- "Bellido V, le Roux CW, Ekinci EI, et al. Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2): a double-blind, parallel-group, randomised, placebo-controlled, phase 3 trial. Lancet. 2026;408(10563):1455-72. doi:10.1016/S0140-6736(26)01861-1",
 ];
 
 function deckC2(){
-  const p=nuevo("M3 · C2 · Agonistas del receptor de GLP-1: simples, duales y triples");
+  const p=nuevo("M3 · C2 · Agonistas del receptor de GLP-1");
   let n=0, s;
-  portada(p,"Agonistas del receptor de GLP-1: simples, duales y triples","MÓDULO 3 · CLASE 2",
-    "00:00 · Bienvenida. Alcance: la familia completa (agonista simple de GLP-1, dual GIP/GLP-1 y triple GIP/GLP-1/glucagón), mecanismo, moléculas y dosis, evidencia en obesidad, suspensión y efectos adversos. Tirzepatida y retatrutida se presentan como panorama; su evidencia detallada es de la clase siguiente (M3 · C3, Dra. Cuatecontzi). Fuera de esta clase: uso en diabetes (M4 · C3), beneficio cardiovascular y renal (M6 · C3) y alimentación durante el tratamiento (M5 · C3).");
+  portada(p,"Agonistas del receptor de GLP-1 en el tratamiento de la obesidad","MÓDULO 3 · CLASE 2",
+    "00:00 · Bienvenida. Alcance: agonistas simples del receptor de GLP-1 (exenatida, lixisenatida, liraglutida, semaglutida): mecanismo, moléculas y dosis, evidencia en obesidad, beneficios metabólicos, suspensión y efectos adversos. Los agonistas duales y triples son de la clase siguiente, M3 · C3, de la Dra. Teresa Cuatecontzi: aquí solo se nombran como puente, sin datos. Fuera de esta clase también: uso en diabetes (M4 · C3), beneficio cardiovascular y renal en detalle (M6 · C3) y alimentación durante el tratamiento (M5 · C3).");
   datosPonente(p,++n);
-  conflicto(p,++n,"Se mencionan solo denominaciones genéricas (lixisenatida, liraglutida, semaglutida, tirzepatida, retatrutida), nunca marcas comerciales.");
-  objetivos(p,++n,["Explicar cómo actúan los agonistas simples, duales y triples y por qué reducen el peso.",
+  conflicto(p,++n,"Se mencionan solo denominaciones genéricas (exenatida, lixisenatida, liraglutida, semaglutida), nunca marcas comerciales.");
+  objetivos(p,++n,["Explicar cómo actúan los agonistas de GLP-1 y por qué reducen el peso.",
                    "Conocer la evidencia en obesidad y qué ocurre al suspender el tratamiento.",
                    "Prevenir y manejar los efectos adversos más frecuentes."]);
 
@@ -593,33 +586,32 @@ function deckC2(){
   pie(s,++n,"Fuente: Drucker 2018 [1]");
   s.addNotes("04:00 · Acción central sobre el apetito y la saciedad, más el retraso del vaciamiento gástrico. Los efectos glucémicos solo se mencionan: el detalle es de M4 · C3. Mensaje clave: el peso baja porque se come menos.");
 
-  // --- familia: simple, dual, triple
-  s=p.addSlide(); encabezado(s,"Una familia que crece","Del agonista simple al triple");
-  tarjetas(s,[["Simple · GLP-1","Lixisenatida, liraglutida, semaglutida. Saciedad, menos apetito, vaciamiento gástrico más lento."],
-              ["Dual · GIP + GLP-1","Tirzepatida. Suma la acción sobre el receptor de GIP, otra incretina intestinal."],
-              ["Triple · GIP + GLP-1 + glucagón","Retatrutida, en investigación. Añade el receptor de glucagón, que se asocia a mayor gasto energético."]],1.45,2.45);
-  caja(s,0.6,4.05,8.8,0.62,"La evidencia detallada de tirzepatida y retatrutida se presenta en M3 · C3.",{fs:12,fondo:WARM,color:INK});
-  pie(s,++n,"Fuentes: Drucker 2018 [1] · Jastreboff 2022, SURMOUNT-1 [17] · Jastreboff 2026, TRIUMPH-1 [19]");
-  s.addNotes("05:00 · Panorama de la familia. Simple: solo receptor de GLP-1. Dual: GIP y GLP-1 (tirzepatida, SURMOUNT-1 [17]). Triple: GIP, GLP-1 y glucagón (retatrutida, TRIUMPH-1 [19]); en noviembre de 2026 los artículos de fase 3 todavía la describen como en investigación. El efecto del glucagón sobre el gasto energético es la explicación habitual en las revisiones: decirlo como hipótesis mecanística, no como dato de un ensayo. El detalle clínico es de M3 · C3.");
+  // --- familia: dónde se ubica esta clase
+  s=p.addSlide(); encabezado(s,"Dónde se ubica esta clase","Los agonistas de incretinas, por número de receptores");
+  tarjetas(s,[["Simple · GLP-1","Exenatida, lixisenatida, liraglutida, semaglutida. Son el tema de esta clase."],
+              ["Dual · GIP + GLP-1","Se presenta en la clase siguiente, M3 · C3."],
+              ["Triple · GIP + GLP-1 + glucagón","Se presenta en la clase siguiente, M3 · C3."]],1.45,2.3);
+  caja(s,0.6,3.95,8.8,0.7,"Esta clase se centra en los agonistas simples del receptor de GLP-1.",{fs:12.5,bold:true,fondo:WARM,color:INK});
+  pie(s,++n,"Fuente: Drucker 2018 [1]");
+  s.addNotes("05:00 · Lámina de ubicación. Mencionar que existen agonistas duales y triples sin dar datos: su mecanismo, evidencia y seguridad los presenta la Dra. Teresa Cuatecontzi en M3 · C3. Así las dos clases no se repiten.");
 
-  s=p.addSlide(); encabezado(s,"Las moléculas, de un vistazo","Receptores, frecuencia e indicación principal (FT)");
+  s=p.addSlide(); encabezado(s,"Las moléculas, de un vistazo","Agonistas simples del receptor de GLP-1 · frecuencia e indicación principal (FT)");
   tabla(s,[["Molécula","Receptores","Frecuencia","Indicación principal"],
     ["Exenatida","GLP-1","2 veces al día · semanal","Diabetes tipo 2 · retirada en varios mercados"],
     ["Lixisenatida","GLP-1 (acción corta)","Diaria","Diabetes tipo 2 (también con insulina glargina)"],
     ["Liraglutida","GLP-1","Diaria","Diabetes tipo 2 · obesidad (3,0 mg)"],
     ["Semaglutida","GLP-1","Semanal · oral diaria","Diabetes tipo 2 · obesidad (2,4 mg)"],
-    ["Tirzepatida","GIP + GLP-1","Semanal","Diabetes tipo 2 · obesidad"],
-    ["Retatrutida","GIP + GLP-1 + glucagón","Semanal","En investigación (fase 3)"]],{colW:[1.8,2.2,1.9,2.9],fs:11,y:1.4});
+],{colW:[1.8,2.2,1.9,2.9],fs:11,y:1.4});
   s.addText("Indicaciones según ficha técnica; las aprobadas en Ecuador deben confirmarse con ARCSA.",{x:0.6,y:4.2,w:8.8,h:0.35,
     fontFace:F,fontSize:10.5,italic:true,color:GREY,isTextBox:true,margin:0});
-  pie(s,++n,"Fuentes: Drucker 2018 [1] · Fonseca 2012 [20] · Jastreboff 2026 [19] · (FT) ficha técnica");
-  s.addNotes("06:00 · Tabla de clasificación. Las indicaciones aprobadas son de ficha técnica (FT) y cambian por país: verificar con ARCSA cuáles están registradas en Ecuador y para qué indicación. La lixisenatida se aprobó para diabetes tipo 2; no tiene indicación para obesidad. Exenatida: primer agonista de GLP-1; la Comisión Europea retiró la autorización de la formulación de dos veces al día el 01/01/2026 a pedido del fabricante, y la semanal se ha discontinuado en varios mercados (EMA, NHS Escocia 2025). Situación en Ecuador: POR CONFIRMAR con ARCSA. Retatrutida: en investigación según los artículos de fase 3 de 2026 [19].");
+  pie(s,++n,"Fuentes: Drucker 2018 [1] · Fonseca 2012 [17] · (FT) ficha técnica");
+  s.addNotes("06:00 · Tabla de clasificación. Las indicaciones aprobadas son de ficha técnica (FT) y cambian por país: verificar con ARCSA cuáles están registradas en Ecuador y para qué indicación. La lixisenatida se aprobó para diabetes tipo 2; no tiene indicación para obesidad. Exenatida: primer agonista de GLP-1; la Comisión Europea retiró la autorización de la formulación de dos veces al día el 01/01/2026 a pedido del fabricante, y la semanal se ha discontinuado en varios mercados (EMA, NHS Escocia 2025). Situación en Ecuador: POR CONFIRMAR con ARCSA.");
 
   s=p.addSlide(); encabezado(s,"Lixisenatida: GLP-1 de acción corta","Aprobada para diabetes tipo 2, no para obesidad");
   cifras(s,[["−0,66 %","HbA1c frente a placebo a 12 semanas (−0,54 % con escalada en 2 pasos)",TEAL],["≈ −2 kg","en todos los grupos, incluido placebo",GREY],["23 %","náuseas (4,1 % con placebo)",GOLD]],1.45);
   caja(s,0.6,3.2,8.8,1.4,"Efecto marcado sobre la glucosa posprandial y sin diferencia de peso frente a placebo a 12 semanas. En ELIXA (diabetes tipo 2 y síndrome coronario agudo reciente) fue neutra en eventos cardiovasculares: HR 1,02 (IC 95 % 0,89–1,17).",{fs:12,color:INK});
-  pie(s,++n,"Fuentes: Fonseca 2012, GetGoal-Mono [20] · Pfeffer 2015, ELIXA [21]");
-  s.addNotes("07:00 · GetGoal-Mono [20]: 12 semanas, 361 pacientes con diabetes tipo 2; HbA1c −0,54 % y −0,66 % frente a placebo; reducción de ~75 % de la excursión glucémica posprandial; descenso medio de peso ~2 kg en todos los grupos, incluido placebo. ELIXA [21]: no inferior y no superior a placebo en eventos cardiovasculares. Mensaje: GLP-1 útil en diabetes, sobre todo posprandial; no es un fármaco para tratar la obesidad.");
+  pie(s,++n,"Fuentes: Fonseca 2012, GetGoal-Mono [17] · Pfeffer 2015, ELIXA [18]");
+  s.addNotes("07:00 · GetGoal-Mono [17]: 12 semanas, 361 pacientes con diabetes tipo 2; HbA1c −0,54 % y −0,66 % frente a placebo; reducción de ~75 % de la excursión glucémica posprandial; descenso medio de peso ~2 kg en todos los grupos, incluido placebo. ELIXA [18]: no inferior y no superior a placebo en eventos cardiovasculares. Mensaje: GLP-1 útil en diabetes, sobre todo posprandial; no es un fármaco para tratar la obesidad.");
 
   // --- 2. Moléculas
   s=p.addSlide(); encabezado(s,"Moléculas y dosis para obesidad","Lo que tiene evidencia de fase 3 en obesidad");
@@ -660,12 +652,11 @@ function deckC2(){
   pie(s,++n,"Fuentes: Wadden 2021, STEP 3 [4] · Garvey 2022, STEP 5 [6] · Rubino 2022, STEP 8 [7]");
   s.addNotes("13:00 · STEP 3 [4]: −16,0 % frente a −5,7 %. STEP 5 [6]: −15,2 % frente a −2,6 % a 104 semanas. STEP 8 [7]: −15,8 % con semaglutida semanal frente a −6,4 % con liraglutida diaria.");
 
-  barras(p,++n,"Simple, dual y triple: cuánto peso","% de cambio de peso frente a placebo · ensayos distintos, no comparables entre sí",
-    ["Liraglutida 3,0 mg\n160 semanas","Semaglutida 2,4 mg\n68 semanas","Tirzepatida 15 mg\n72 semanas","Retatrutida 12 mg\n80 semanas"],
-    [-6.1,-14.9,-20.9,-25.0],[-1.9,-2.4,-3.1,-3.9],"Fármaco","Placebo","%",
-    "Fuentes: le Roux 2017 [22] · Wilding 2021 [3] · Jastreboff 2022 [17] · Jastreboff 2026, TRIUMPH-1 [19] · SURMOUNT-5 [18]",
-    "15:00 · Panorama. Liraglutida a 160 semanas en personas con prediabetes [22]; semaglutida STEP 1 [3]; tirzepatida SURMOUNT-1 [17]; retatrutida TRIUMPH-1 [19], aún en investigación. Lixisenatida no aparece: en GetGoal-Mono el peso bajó lo mismo que con placebo [20]. La única comparación directa es SURMOUNT-5 [18]: tirzepatida −20,2 % frente a semaglutida −13,7 %. El detalle de tirzepatida y retatrutida, en M3 · C3.",
-    {fmt:'0.0',h:2.75,extra:[0.6,4.15,8.8,0.55,"Comparación directa (SURMOUNT-5, 72 semanas): tirzepatida −20,2 % frente a semaglutida −13,7 % [18]"]});
+  barras(p,++n,"Liraglutida y semaglutida: cuánto peso","% de cambio de peso frente a placebo · ensayos distintos",
+    ["Liraglutida 3,0 mg\n160 semanas","Semaglutida 2,4 mg\n68 semanas"],[-6.1,-14.9],[-1.9,-2.4],"Fármaco","Placebo","%",
+    "Fuentes: le Roux 2017 [19] · Wilding 2021, STEP 1 [3] · Rubino 2022, STEP 8 [7]",
+    "15:00 · Liraglutida a 160 semanas en personas con prediabetes [19]; semaglutida STEP 1 [3]. Lixisenatida no aparece: en GetGoal-Mono el peso bajó lo mismo que con placebo [17]. Comparación directa entre ambas: STEP 8 [7], semaglutida −15,8 % frente a liraglutida −6,4 %.",
+    {fmt:'0.0',w:5.6,extra:[6.4,1.5,3.0,2.5,"Comparación directa\n(STEP 8):\n\nSemaglutida −15,8 %\nLiraglutida −6,4 %"]});
 
   s=p.addSlide(); encabezado(s,"Otras poblaciones y otra vía");
   tabla(s,[["Ensayo","Población","Resultado"],
@@ -682,25 +673,23 @@ function deckC2(){
   pie(s,++n,"Fuente: Lincoff 2023, SELECT [14]");
   s.addNotes("16:30 · Solo una lámina: SELECT [14], 17 604 pacientes; muerte cardiovascular, infarto o ictus no fatal: 6,5 % frente a 8,0 % (HR 0,80; IC 95 % 0,72–0,90). Suspensión por eventos adversos: 16,6 % frente a 8,2 %. Remitir a M6 · C3.");
 
-  barras(p,++n,"Menos diabetes","% que desarrolló diabetes tipo 2 · personas con obesidad y prediabetes",
-    ["Liraglutida 3,0 mg\n160 semanas","Tirzepatida\n176 semanas"],[2,1.3],[6,13.3],"Fármaco","Placebo","%",
-    "Fuentes: le Roux 2017, SCALE [22] · Jastreboff 2025, SURMOUNT-1 a 3 años [23]",
-    "16:00 · Liraglutida [22]: 2 % frente a 6 %; tiempo hasta la diabetes 2,7 veces más largo (HR 0,21). Tirzepatida [23]: 1,3 % frente a 13,3 % (HR 0,07); 17 semanas después de suspender, 2,4 % frente a 13,7 %. Semaglutida y retatrutida: sin datos de prevención de diabetes en lo revisado.",
-    {fmt:'0.0',w:5.6,extra:[6.4,1.6,3.0,2.4,"Riesgo relativo frente a placebo:\n\nLiraglutida HR 0,21\nTirzepatida HR 0,07\n\nAl suspender tirzepatida, el riesgo sube: 2,4 % frente a 13,7 %"]});
+  barras(p,++n,"Menos diabetes","% que desarrolló diabetes tipo 2 · personas con obesidad y prediabetes, 160 semanas",
+    ["Liraglutida 3,0 mg"],[2],[6],"Fármaco","Placebo","%",
+    "Fuente: le Roux 2017, SCALE Obesidad y Prediabetes [19]",
+    "16:00 · Liraglutida [19]: 2 % frente a 6 % desarrolló diabetes; el tiempo hasta el diagnóstico fue 2,7 veces más largo (HR 0,21; IC 95 % 0,13–0,34). Limitación que declaran los autores: no se siguió a quienes abandonaron. Semaglutida: sin datos de prevención de diabetes en lo revisado.",
+    {fmt:'0.0',w:5.0,extra:[5.9,1.6,3.5,2.4,"Liraglutida 3,0 mg:\n\nHR 0,21 (IC 95 % 0,13–0,34)\n\nEl diagnóstico de diabetes tardó 2,7 veces más que con placebo"]});
   barras(p,++n,"Hígado graso","% con resolución de esteatohepatitis (MASH) sin empeorar la fibrosis",
-    ["Liraglutida 1,8 mg\n48 sem (LEAN)","Semaglutida 2,4 mg\n72 sem (ESSENCE)","Tirzepatida 15 mg\n52 sem (SYNERGY)"],[39,62.9,62],[9,34.3,10],"Fármaco","Placebo","%",
-    "Fuentes: Armstrong 2016 [24] · Sanyal 2025 [25] · Loomba 2024 [26] · Sanyal 2024 [27]",
-    "16:30 · LEAN [24]: 39 % frente a 9 % (fase 2, 52 pacientes). ESSENCE [25]: 62,9 % frente a 34,3 % (fase 3, F2–F3); mejoría de fibrosis 36,8 % frente a 22,4 %. SYNERGY-NASH [26]: 62 % frente a 10 % con 15 mg (fase 2); fibrosis 51 % frente a 30 %. Retatrutida [27]: otro desenlace, grasa hepática normal (<5 %) a 24 semanas en 86 % con 12 mg frente a 0 % con placebo. Ensayos distintos: no comparar barras entre sí.",
-    {fmt:'0.0',w:5.9,extra:[6.7,1.5,2.7,3.0,"Retatrutida 12 mg (fase 2):\n\n86 % normalizó la grasa hepática a 24 semanas (placebo 0 %)\n\nEs otro desenlace: resonancia, no biopsia"]});
-  mapaCalor(p,++n,"Cuadro comparativo de la familia","Qué aporta cada molécula más allá del peso",
+    ["Liraglutida 1,8 mg\n48 sem (LEAN)","Semaglutida 2,4 mg\n72 sem (ESSENCE)"],[39,62.9],[9,34.3],"Fármaco","Placebo","%",
+    "Fuentes: Armstrong 2016, LEAN [20] · Sanyal 2025, ESSENCE [21]",
+    "16:30 · LEAN [20]: 39 % frente a 9 % (fase 2, 52 pacientes, liraglutida 1,8 mg). ESSENCE [21]: 62,9 % frente a 34,3 % (fase 3, fibrosis F2–F3); mejoría de la fibrosis 36,8 % frente a 22,4 %.",
+    {fmt:'0.0',w:5.6,extra:[6.4,1.5,3.0,2.6,"Semaglutida 2,4 mg (ESSENCE):\n\nMejoró la fibrosis en 36,8 % frente a 22,4 % con placebo"]});
+  mapaCalor(p,++n,"Cuadro comparativo","Agonistas simples de GLP-1: qué aporta cada uno más allá del peso",
     ["Peso","Riesgo de diabetes","Lípidos","Presión arterial","Hígado graso","Eventos cardiovasculares"],
     [["Lixisenatida",["=","≈ −2 kg, igual a placebo"],["?","Indicada en DM2"],["?","Sin datos"],["?","Sin datos"],["?","Sin datos"],["=","Neutra (ELIXA)"]],
      ["Liraglutida 3,0 mg",["++","−6,1 % (3 años)"],["++","HR 0,21"],["+","Mejor control metabólico *"],["+","Mejor control metabólico *"],["++","MASH 39 % vs 9 % (1,8 mg)"],["?","Sin datos en obesidad"]],
-     ["Semaglutida 2,4 mg",["++","−14,9 %"],["?","Sin datos"],["+","Factores cardiometabólicos *"],["+","Factores cardiometabólicos *"],["++","MASH 62,9 % vs 34,3 %"],["++","HR 0,80 (SELECT)"]],
-     ["Tirzepatida",["++","−20,9 %"],["++","HR 0,07"],["+","Todas las medidas cardiometabólicas *"],["+","Todas las medidas cardiometabólicas *"],["++","MASH 62 % vs 10 % (fase 2)"],["?","Sin datos en lo revisado"]],
-     ["Retatrutida (investigación)",["++","−25,0 %"],["?","Sin datos"],["?","Sin datos"],["!","Hipotensión 5–6 % (TRIUMPH-2)"],["++","Grasa hepática normal 86 %"],["?","Sin datos"]]],
-    "* El resumen reporta mejoría significativa sin cifras. Fuentes: [3] [14] [17] [19] [20] [21] [22] [23] [24] [25] [26] [27] [28]",
-    "17:00 · Síntesis visual. Verde oscuro: cifra en un ensayo. Verde claro: mejoría significativa descrita en el resumen sin cifras (SCALE [2], STEP 1 [3], SURMOUNT-1 [17]). Ámbar: precaución; la hipotensión con retatrutida 9 y 12 mg (5 % y 6 % frente a <1 %) es de TRIUMPH-2 [28]. Blanco: no hallado en los resúmenes revisados; no significa que no exista evidencia. Las cifras de lípidos y presión arterial están en los artículos completos y conviene añadirlas antes de grabar.");
+     ["Semaglutida 2,4 mg",["++","−14,9 %"],["?","Sin datos"],["+","Factores cardiometabólicos *"],["+","Factores cardiometabólicos *"],["++","MASH 62,9 % vs 34,3 %"],["++","HR 0,80 (SELECT)"]]],
+    "* El resumen reporta mejoría significativa sin cifras. Fuentes: [2] [3] [14] [17] [18] [19] [20] [21]",
+    "17:00 · Síntesis visual. Verde oscuro: cifra en un ensayo. Verde claro: mejoría significativa descrita en el resumen sin cifras (SCALE [2], STEP 1 [3]). Gris: neutro. Blanco: no hallado en los resúmenes revisados; no significa que no exista evidencia. Las cifras de lípidos y presión arterial están en los artículos completos y conviene añadirlas antes de grabar. Exenatida no se incluye: ya no se comercializa en varios mercados.");
 
   // --- 4. Suspensión
   s=p.addSlide(); encabezado(s,"¿Qué pasa al suspenderlo?","STEP 4 · todos recibieron semaglutida 20 semanas y luego se aleatorizaron");
@@ -772,22 +761,22 @@ function deckC2(){
     "28:00 · Tres mensajes. Puente: en la clase siguiente, tirzepatida y terapias nuevas (M3 · C3).");
   bibliografia(p,++n,R2,0,8,"Bibliografía (1 de 3)");
   bibliografia(p,++n,R2,8,16,"Bibliografía (2 de 3)");
-  bibliografia(p,++n,R2,16,28,"Bibliografía (3 de 3)");
+  bibliografia(p,++n,R2,16,21,"Bibliografía (3 de 3)");
   cierre(p,"Siguiente clase · M3 · C3 · Tirzepatida y terapias nuevas");
   separador(p,"Para seguir aprendiendo","Resumen visual · autoevaluación · información para el paciente");
-  mapa(p,++n,"Agonistas de GLP-1: simples, duales y triples",[
-    ["Una familia","Simple (GLP-1), dual (GIP + GLP-1: tirzepatida) y triple (+ glucagón: retatrutida, en investigación)."],
+  mapa(p,++n,"Agonistas del receptor de GLP-1",[
+    ["Cómo actúan","Más saciedad, menos apetito y vaciamiento gástrico más lento: se come menos."],
     ["Cuánto ayudan","Semaglutida 2,4 mg: −14,9 % a 68 semanas (STEP 1); el efecto se sostiene a 2 años."],
     ["Al suspender","El peso vuelve: dos tercios en un año. Es un tratamiento crónico."],
     ["Seguridad","Síntomas digestivos frecuentes y transitorios: escalar despacio. Vigilar vesícula."]],
     "Fuentes: Drucker 2018 [1] · Wilding 2021 [3] · Wilding 2022 [11] · Wharton 2022 [12] · He 2022 [13]");
   preguntas(p,++n,[
-    ["¿Sobre qué receptores actúa la tirzepatida?",["Solo GLP-1","GIP y GLP-1","GLP-1 y glucagón","GIP, GLP-1 y glucagón"]],
+    ["¿Cuál de estos agonistas de GLP-1 no tiene indicación para tratar la obesidad?",["Liraglutida 3,0 mg","Semaglutida 2,4 mg","Lixisenatida","Ninguno de los anteriores"]],
     ["En STEP 1, ¿cuánto peso perdió el grupo con semaglutida 2,4 mg a 68 semanas?",["−6,4 %","−9,6 %","−14,9 %","−20,0 %"]],
     ["En STEP 4, ¿qué ocurrió con quien pasó de semaglutida a placebo?",["Siguió perdiendo peso","Mantuvo el peso","Recuperó 6,9 %","Recuperó todo el peso"]],
     ["¿Cuál es la mejor medida para prevenir los síntomas digestivos?",["Iniciar con la dosis máxima","Escalar la dosis lentamente","Tomarlo en ayunas prolongado","Suspender cada semana"]],
     ["¿Cuál es una contraindicación según la ficha técnica?",["Hipotiroidismo","Antecedente familiar de carcinoma medular de tiroides","Dislipidemia","Hígado graso"]]]);
-  respuestas(p,++n,[["B","Agonista dual GIP/GLP-1 (SURMOUNT-1 [17])."],["C","−14,9 % frente a −2,4 % (STEP 1 [3])."],
+  respuestas(p,++n,[["C","Aprobada para diabetes tipo 2; peso igual a placebo (GetGoal-Mono [17])."],["C","−14,9 % frente a −2,4 % (STEP 1 [3])."],
     ["C","Quien continuó perdió 7,9 % más (STEP 4 [5])."],["B","Los síntomas se concentran en la escalada (Wharton [12])."],
     ["B","Carcinoma medular de tiroides o MEN 2 (FT)."]]);
   paciente(p,++n,"Su medicamento para el peso",[

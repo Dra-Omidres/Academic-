@@ -21,11 +21,11 @@
 15. Hathaway JT, Shah MP, Hathaway DB, et al. Risk of nonarteritic anterior ischemic optic neuropathy in patients prescribed semaglutide. JAMA Ophthalmol. 2024;142(8):732-9. PMID 38958939 · DOI 10.1001/jamaophthalmol.2024.2296
 16. Kindel TL, Wang AY, Wadhwa A, et al. Multisociety clinical practice guidance for the safe use of glucagon-like peptide-1 receptor agonists in the perioperative period. Surg Obes Relat Dis. 2024;20(12):1183-6. PMID 39482213 · DOI 10.1016/j.soard.2024.08.033
 
-17. Jastreboff AM, Aronne LJ, Ahmad NN, et al. Tirzepatide once weekly for the treatment of obesity. N Engl J Med. 2022;387(3):205-16. PMID 35658024 · DOI 10.1056/NEJMoa2206038
-18. Aronne LJ, Horn DB, le Roux CW, et al. Tirzepatide as compared with semaglutide for the treatment of obesity. N Engl J Med. 2025;393(1):26-36. PMID 40353578 · DOI 10.1056/NEJMoa2416394
-19. Jastreboff AM, Kaplan LM, Davies MJ, et al. Retatrutide, a triple hormone receptor agonist, for treatment of obesity. N Engl J Med. 2026;395(18):1781-93. PMID 42814954 · DOI 10.1056/NEJMoa2604169
-20. Fonseca VA, Alvarado-Ruiz R, Raccah D, et al. Efficacy and safety of the once-daily GLP-1 receptor agonist lixisenatide in monotherapy (GetGoal-Mono). Diabetes Care. 2012;35(6):1225-31. PMID 22432104 · DOI 10.2337/dc11-1935
-21. Pfeffer MA, Claggett B, Diaz R, et al. Lixisenatide in patients with type 2 diabetes and acute coronary syndrome. N Engl J Med. 2015;373(23):2247-57. PMID 26630143 · DOI 10.1056/NEJMoa1509225
+17. Fonseca VA, Alvarado-Ruiz R, Raccah D, et al. Efficacy and safety of the once-daily GLP-1 receptor agonist lixisenatide in monotherapy (GetGoal-Mono). Diabetes Care. 2012;35(6):1225-31. PMID 22432104 · DOI 10.2337/dc11-1935
+18. Pfeffer MA, Claggett B, Diaz R, et al. Lixisenatide in patients with type 2 diabetes and acute coronary syndrome. N Engl J Med. 2015;373(23):2247-57. PMID 26630143 · DOI 10.1056/NEJMoa1509225
+19. le Roux CW, Astrup A, Fujioka K, et al. 3 years of liraglutide versus placebo for type 2 diabetes risk reduction and weight management in individuals with prediabetes. Lancet. 2017;389(10077):1399-409. PMID 28237263 · DOI 10.1016/S0140-6736(17)30069-7
+20. Armstrong MJ, Gaunt P, Aithal GP, et al. Liraglutide safety and efficacy in patients with non-alcoholic steatohepatitis (LEAN). Lancet. 2016;387(10019):679-90. PMID 26608256 · DOI 10.1016/S0140-6736(15)00803-X
+21. Sanyal AJ, Newsome PN, Kliers I, et al. Phase 3 trial of semaglutide in metabolic dysfunction-associated steatohepatitis. N Engl J Med. 2025;392(21):2089-99. PMID 40305708 · DOI 10.1056/NEJMoa2413258
 
 ## FUENTES NO INDEXADAS
 
