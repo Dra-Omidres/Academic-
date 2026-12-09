@@ -1,7 +1,7 @@
 # WhatsApp · Dra. Teresa Cuatecontzi · grabación pendiente de M3 · C3
 
 *Redactado el 09/12/2026. No enviado: lo envía la Dra. Omidres.*
-*El módulo 3 se publicó el 03/12. Su clase «Tirzepatida y nuevas terapias» aún no llega.*
+*El módulo 3 todavía no se abre: se espera por las grabaciones (corrección de la Dra. Omidres, 09/12). Su clase «Tirzepatida y nuevas terapias» aún no llega.*
 *Desde el 08/12, la clase M3 · C2 (Dra. Omidres) cubre solo los agonistas simples de GLP-1, para no solaparse.*
 
 ---
@@ -9,7 +9,7 @@
 ```
 Querida Teresa, ¡qué gusto saludarte! 😊
 
-Te escribo porque el *módulo 3* del curso ya está abierto y los participantes están esperando tu clase: *«Tirzepatida y nuevas terapias»* (M3 · C3) 🙌
+Te escribo porque estamos esperando las grabaciones para poder abrir el *módulo 3* del curso, y entre ellas tu clase: *«Tirzepatida y nuevas terapias»* (M3 · C3) 🙌
 
 ¿Me cuentas qué día podrías grabarla? Así le aviso a Miguel para que la edite y la suba enseguida.
 
